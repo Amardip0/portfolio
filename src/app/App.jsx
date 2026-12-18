@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 //import { Analytics } from "@vercel/analytics/next";
-import { glide, useAnimations, useLenis, useTheme } from "./hooks.js";
+import { glide, useAnimations, useLenis, useTheme } from "../hooks/usePortfolioHooks.js";
 import {
   Cursor,
   MenuOverlay,
@@ -8,7 +8,7 @@ import {
   ProgressBar,
   ToTop,
   TopBar,
-} from "./ui.jsx";
+} from "../components/CommonUI.jsx";
 import {
   About,
   Contact,
@@ -23,7 +23,7 @@ import {
   Skills,
   TerminalSec,
   WhatIDo,
-} from "./sections.jsx";
+} from "../sections/PortfolioSections.jsx";
 
 export default function App() {
   const [ready, setReady] = useState(false),

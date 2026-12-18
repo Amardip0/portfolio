@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { PROFILE } from './data.js';
-import { MOTION, RM, THEMES, setMotion } from './hooks.js';
+import { PROFILE } from '../data/portfolioData.js';
+import { MOTION, RM, THEMES, setMotion } from '../hooks/usePortfolioHooks.js';
 
 export const ProgressBar = () => <div id="bar" />;
 

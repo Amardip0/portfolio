@@ -1,7 +1,7 @@
 
 """Generate an ATS-friendly resume in PDF and DOCX.
 Install: pip install reportlab python-docx
-Run: python scripts/make_resume.py
+Run: python scripts/generate-resume.py
 """
 
 from pathlib import Path
@@ -39,7 +39,7 @@ CONTACT = [
     "amardip1109@gmail.com",
     "linkedin.com/in/amardip-chaudhari-688b5432b",
     "github.com/Amardip0",
-    "amardip.vercel.app",
+    "amardipchaudhari.vercel.app",
 ]
 
 SUMMARY = (

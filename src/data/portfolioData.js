@@ -9,7 +9,7 @@ export const PROFILE = {
   email: "amardip1109@gmail.com",
   github: GH,
   linkedin: "https://www.linkedin.com/in/amardip-chaudhari-688b5432b",
-  site: "https://amardip.vercel.app",
+  site: "https://amardipchaudhari.vercel.app",
   resume: "/Amardip_Chaudhari_Resume.pdf",
   resumeDocx: "/Amardip_Chaudhari_Resume.docx",
 
@@ -319,7 +319,6 @@ export const PROJECTS = [
     live: "",
     code: `${GH}/YummCart`,
   },
-
 
   {
     title: "Music Player",

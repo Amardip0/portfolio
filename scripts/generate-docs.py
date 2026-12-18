@@ -1,4 +1,4 @@
-"""Converts DOCUMENTATION.md into DOCUMENTATION.docx (Word). Run: pip install python-docx  then  python docs/build_docx.py"""
+"""Converts docs/DOCUMENTATION.md into docs/DOCUMENTATION.docx (Word). Run: pip install python-docx  then  python scripts/generate-docs.py"""
 import re, pathlib
 from docx import Document
 from docx.shared import Pt, Mm, RGBColor
@@ -7,8 +7,8 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-HERE = pathlib.Path(__file__).resolve().parent
-SRC = (HERE / 'DOCUMENTATION.md').read_text(encoding='utf-8').replace('\r\n', '\n').split('\n')
+DOCS_DIR = pathlib.Path(__file__).resolve().parent.parent / 'docs'
+SRC = (DOCS_DIR / 'DOCUMENTATION.md').read_text(encoding='utf-8').replace('\r\n', '\n').split('\n')
 NAVY, ACC, GREY = RGBColor(0x14, 0x1B, 0x2D), RGBColor(0xC2, 0x34, 0x12), RGBColor(0x55, 0x55, 0x55)
 
 d = Document()
@@ -107,4 +107,4 @@ for tag, txt in (('begin', None), (None, 'PAGE'), ('end', None)):
     else: e = OxmlElement('w:instrText'); e.set(qn('xml:space'), 'preserve'); e.text = txt
     r2._r.append(e)
 d.core_properties.title = 'Portfolio Website Documentation'; d.core_properties.author = 'Amardip Premnarayan Chaudhari'
-d.save(str(HERE / 'DOCUMENTATION.docx')); print('written', HERE / 'DOCUMENTATION.docx')
+d.save(str(DOCS_DIR / 'DOCUMENTATION.docx')); print('written', DOCS_DIR / 'DOCUMENTATION.docx')

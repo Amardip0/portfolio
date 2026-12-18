@@ -1,6 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
-import contactHandler from "./api/contact.js";
+import contactHandler from "../api/contact.js";
 
 dotenv.config({ path: ".env.local" });
 

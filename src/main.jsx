@@ -7,8 +7,8 @@ import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/inter-tight";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
-import "./styles.css";
-import App from "./App.jsx";
+import "./styles/global.css";
+import App from "./app/App.jsx";
 
 inject();
 

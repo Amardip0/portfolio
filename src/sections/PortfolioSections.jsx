@@ -12,8 +12,8 @@ import {
   SERVICES,
   SKILLS,
   STATS,
-} from "./data.js";
-import { Btn } from "./ui.jsx";
+} from "../data/portfolioData.js";
+import { Btn } from "../components/CommonUI.jsx";
 
 function Clock() {
   const fmt = () =>
