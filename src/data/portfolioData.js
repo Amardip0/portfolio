@@ -276,7 +276,7 @@ export const PROJECTS = [
       "Email workflows for approvals and notifications",
     ],
     tech: ["PHP", "MySQL", "AJAX", "HTML", "CSS"],
-    live: "",
+    live: "https://adnews.vercel.app/",
     code: `${GH}/news-portal`,
   },
 
