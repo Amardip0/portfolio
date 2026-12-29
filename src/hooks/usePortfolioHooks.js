@@ -41,7 +41,7 @@ export function useLenis(ready) {
   const [lenis, setLenis] = useState(null);
   useEffect(() => {
     if (RM) return;
-    const l = new Lenis({ lerp: 0.08, wheelMultiplier: 0.95 });
+    const l = new Lenis({ lerp: 0.065, wheelMultiplier: 0.78 });
     l.stop();
     l.on("scroll", ScrollTrigger.update);
     const tick = (t) => l.raf(t * 1000);
@@ -140,8 +140,8 @@ export function useAnimations(ready) {
           const { mob, tab } = c.conditions,
             lite = RM;
           let alive = true;
-          const Y = mob ? 16 : 20,
-            D = mob ? 0.6 : 0.72,
+          const Y = mob ? 16 : 22,
+            D = mob ? 0.65 : 0.85,
             REPLAY = "play none none none";
           /* ---- hero: pinned curtain on tablet/desktop, soft parallax fade on phones ---- */
           if (!lite) {
@@ -149,7 +149,7 @@ export function useAnimations(ready) {
               trigger: "#hero",
               start: "top top",
               end: "bottom top",
-              scrub: true,
+              scrub: 0.8,
             };
             gsap.to(".r1", {
               xPercent: mob ? -4 : tab ? -5 : -7,
@@ -315,20 +315,21 @@ export function useAnimations(ready) {
           );
 
           if (!lite && !mob) {
-            /* ---- services: pinned storytelling, one idea at a time (pins are created in page order: hero, services, reel) ---- */
+            /* ---- services: pinned storytelling with reading pauses on each slide ---- */
             const items = $$(".wi-item"),
               side = $$(".wi-side span"),
               cnt = $(".wi-count b"),
               N = items.length,
-              len = () => "+=" + (N - 1) * (tab ? 80 : 95) + "%";
-            gsap.set(items, { opacity: 0, yPercent: 28 });
+              STEP = 1.5,
+              len = () => "+=" + N * (tab ? 105 : 125) + "%";
+            gsap.set(items, { opacity: 0, yPercent: 24 });
             gsap.set(items[0], { opacity: 1, yPercent: 0 });
             const tl = gsap.timeline({
               defaults: { ease: "power2.inOut" },
               onUpdate: () => {
                 const i = Math.max(
                   0,
-                  Math.min(N - 1, Math.round(tl.time() - 0.1)),
+                  Math.min(N - 1, Math.floor((tl.time() + 0.35) / STEP)),
                 );
                 cnt.textContent = "0" + (i + 1);
                 side.forEach((e, k) => e.classList.toggle("on", k === i));
@@ -338,7 +339,7 @@ export function useAnimations(ready) {
                 start: "top top",
                 end: len,
                 pin: true,
-                scrub: 0.6,
+                scrub: 0.95,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
               },
@@ -346,13 +347,14 @@ export function useAnimations(ready) {
             side[0]?.classList.add("on");
             items.forEach((el, i) => {
               if (!i) return;
+              const at = (i - 1) * STEP + 0.55;
               tl.to(
                 items[i - 1],
-                { opacity: 0, yPercent: -28, duration: 0.6 },
-                i - 1 + 0.2,
-              ).to(el, { opacity: 1, yPercent: 0, duration: 0.6 }, i - 1 + 0.5);
+                { opacity: 0, yPercent: -24, duration: 0.5 },
+                at,
+              ).to(el, { opacity: 1, yPercent: 0, duration: 0.55 }, at + 0.35);
             });
-            tl.to({}, { duration: 0.4 });
+            tl.to({}, { duration: 0.7 });
             gsap.to(".wi-bg", {
               xPercent: -32,
               ease: "none",
@@ -360,47 +362,54 @@ export function useAnimations(ready) {
                 trigger: "#services",
                 start: "top top",
                 end: len,
-                scrub: true,
+                scrub: 0.95,
               },
             });
-            /* ---- projects: pinned horizontal reel ---- */
+            /* ---- projects: calm horizontal reel with intro & outro holds ---- */
             const reel = $(".reel"),
               rc = $(".rcount b"),
               bar = $(".rline i"),
               n = $$(".pn").length,
-              dist = () => Math.max(0, reel.scrollWidth - innerWidth);
-            gsap.to(reel, {
-              x: () => -dist(),
-              ease: "none",
+              dist = () => Math.max(0, reel.scrollWidth - innerWidth),
+              reelEnd = () => "+=" + Math.round(dist() * 1.35);
+            const reelTl = gsap.timeline({
               scrollTrigger: {
                 trigger: "#work",
                 start: "top top",
-                end: () => "+=" + dist(),
+                end: reelEnd,
                 pin: true,
-                scrub: 0.5,
+                scrub: 1,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
                 onUpdate: (s) => {
-                  bar.style.transform = `scaleX(${s.progress})`;
+                  const p = Math.min(
+                    1,
+                    Math.max(0, (s.progress - 0.06) / 0.86),
+                  );
+                  bar.style.transform = `scaleX(${p})`;
                   rc.textContent = String(
-                    Math.min(n, Math.round(s.progress * (n - 1)) + 1),
+                    Math.min(n, Math.round(p * (n - 1)) + 1),
                   ).padStart(2, "0");
                 },
               },
             });
+            reelTl
+              .to({}, { duration: 0.07 })
+              .to(reel, { x: () => -dist(), ease: "none", duration: 1 })
+              .to({}, { duration: 0.09 });
             /* the phone / browser mockups float against the reel's movement */
             $$(".pn .pv > *").forEach((v) =>
               gsap.fromTo(
                 v,
-                { yPercent: 8 },
+                { yPercent: 6 },
                 {
-                  yPercent: -8,
+                  yPercent: -6,
                   ease: "none",
                   scrollTrigger: {
                     trigger: "#work",
                     start: "top top",
-                    end: () => "+=" + dist(),
-                    scrub: true,
+                    end: reelEnd,
+                    scrub: 1,
                   },
                 },
               ),
