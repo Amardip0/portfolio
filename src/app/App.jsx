@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 //import { Analytics } from "@vercel/analytics/next";
 import { glide, useAnimations, useLenis } from "../hooks/usePortfolioHooks.js";
 import {
+  Cursor,
   MenuOverlay,
   ProgressBar,
   ToTop,
@@ -49,6 +50,7 @@ export default function App() {
       <a className="skip" href="#main">
         Skip to content
       </a>
+      <Cursor />
       <ProgressBar />
       <TopBar
         onJump={jump}

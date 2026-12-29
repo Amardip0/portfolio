@@ -89,15 +89,16 @@ export function useAnimations(ready) {
   useLayoutEffect(() => {
     document.documentElement.classList.add(RM ? "rm" : "js");
     const ctx = gsap.context(() => {
-      /* hero letters wait slightly below until the smooth entrance runs */
+      /* hero rows & letters wait clipped below until the smooth curtain-up reveal runs */
       const hs = new SplitText(".big .row > span", {
         type: "chars",
         charsClass: "ch",
       });
-      gsap.set(hs.chars, { yPercent: 105, opacity: 0 });
+      gsap.set(".big .row", { clipPath: "inset(0 0 100% 0)" });
+      gsap.set(hs.chars, { y: 24, opacity: 0 });
       gsap.set([".hmeta > div", ".hfoot > *", ".topbar"], {
         opacity: 0,
-        y: 16,
+        y: 24,
       });
       gsap.to("#bar", {
         scaleX: 1,
@@ -139,8 +140,8 @@ export function useAnimations(ready) {
           const { mob, tab } = c.conditions,
             lite = RM;
           let alive = true;
-          const Y = mob ? 20 : tab ? 26 : 32,
-            D = mob ? 0.55 : tab ? 0.65 : 0.72,
+          const Y = mob ? 16 : 20,
+            D = mob ? 0.6 : 0.72,
             REPLAY = "play none none none";
           /* ---- hero: pinned curtain on tablet/desktop, soft parallax fade on phones ---- */
           if (!lite) {
@@ -182,16 +183,18 @@ export function useAnimations(ready) {
               });
             }
           }
-          /* ---- reveals replay every time a block comes back into view ---- */
+          /* ---- blur-to-sharp reveals triggered once on scroll ---- */
           $$(".rv").forEach((e) =>
             gsap.fromTo(
               e,
-              { y: Y, opacity: 0 },
+              { y: Y, opacity: 0, filter: lite ? "none" : "blur(8px)" },
               {
                 y: 0,
                 opacity: 1,
+                filter: "blur(0px)",
                 duration: D,
                 ease: "power3.out",
+                clearProps: "filter",
                 scrollTrigger: {
                   trigger: e,
                   start: mob ? "top 95%" : "top 90%",
@@ -240,10 +243,10 @@ export function useAnimations(ready) {
           $$(".srow").forEach((r) =>
             gsap.from(r.querySelectorAll(".chips span"), {
               opacity: 0,
-              y: 10,
-              stagger: 0.04,
-              duration: 0.45,
-              ease: "power3.out",
+              y: 12,
+              stagger: 0.03,
+              duration: 0.48,
+              ease: "power2.out",
               scrollTrigger: {
                 trigger: r,
                 start: "top 90%",
@@ -507,12 +510,13 @@ export function useAnimations(ready) {
                 const s = new SplitText(h, { type: "lines", mask: "lines" });
                 gsap.from(s.lines, {
                   yPercent: 108,
-                  stagger: mob ? 0.08 : 0.12,
-                  duration: mob ? 0.8 : 1.05,
+                  opacity: 0,
+                  stagger: mob ? 0.06 : 0.09,
+                  duration: mob ? 0.75 : 0.9,
                   ease: "power4.out",
                   scrollTrigger: {
                     trigger: h,
-                    start: mob ? "top 92%" : "top 86%",
+                    start: mob ? "top 92%" : "top 88%",
                     toggleActions: REPLAY,
                   },
                 });
@@ -566,18 +570,23 @@ export function useAnimations(ready) {
 
   useEffect(() => {
     if (!ready) return;
+    let offProx = () => {};
     const ctx = gsap.context(() => {
       const intro = gsap.timeline({
         onComplete: () => {
           ScrollTrigger.refresh();
+          if (!RM && matchMedia("(hover:hover)").matches) {
+            offProx = heroProximity();
+          }
         },
       });
       if (RM)
         intro
           .to(".topbar", { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" })
+          .to(".big .row", { clipPath: "inset(0 0 0% 0)", duration: 0.45, ease: "power3.out" }, 0)
           .to(
             ".big .ch",
-            { yPercent: 0, opacity: 1, stagger: 0.015, duration: 0.5, ease: "power3.out" },
+            { y: 0, opacity: 1, stagger: 0.015, duration: 0.5, ease: "power3.out" },
             0,
           )
           .to(
@@ -591,12 +600,29 @@ export function useAnimations(ready) {
             opacity: 1,
             y: 0,
             duration: 0.55,
-            ease: "power3.out",
+            ease: "power4.out",
           })
           .to(
-            ".big .ch",
-            { yPercent: 0, opacity: 1, stagger: 0.03, duration: 0.75, ease: "power4.out" },
+            ".big .row",
+            {
+              clipPath: "inset(0 0 0% 0)",
+              stagger: 0.1,
+              duration: 0.75,
+              ease: "power4.out",
+              clearProps: "clipPath",
+            },
             "-=0.35",
+          )
+          .to(
+            ".big .ch",
+            {
+              y: 0,
+              opacity: 1,
+              stagger: 0.024,
+              duration: 0.75,
+              ease: "power4.out",
+            },
+            "<",
           )
           .to(
             [".hmeta > div", ".hfoot > *"],
@@ -605,7 +631,7 @@ export function useAnimations(ready) {
               y: 0,
               stagger: 0.06,
               duration: 0.65,
-              ease: "power3.out",
+              ease: "power4.out",
             },
             "-=0.45",
           );
@@ -614,27 +640,75 @@ export function useAnimations(ready) {
     const replay = () => {
       if (RM) return;
       gsap.fromTo(
+        ".big .row",
+        { clipPath: "inset(0 0 100% 0)" },
+        { clipPath: "inset(0 0 0% 0)", stagger: 0.08, duration: 0.65, ease: "power4.out" },
+      );
+      gsap.fromTo(
         ".big .ch",
-        { yPercent: 105, opacity: 0 },
+        { y: 24, opacity: 0 },
         {
-          yPercent: 0,
+          y: 0,
           opacity: 1,
-          stagger: 0.025,
-          duration: 0.7,
+          stagger: 0.02,
+          duration: 0.65,
           ease: "power4.out",
           overwrite: true,
         },
       );
       gsap.fromTo(
         [".hmeta > div", ".hfoot > *"],
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, stagger: 0.05, duration: 0.6, ease: "power3.out" },
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, stagger: 0.05, duration: 0.6, ease: "power4.out" },
       );
     };
     window.addEventListener("replayhero", replay);
     return () => {
       window.removeEventListener("replayhero", replay);
+      offProx();
       ctx.revert();
     };
   }, [ready]);
+}
+
+/** refined magnetic vertical lift + smooth accent color response across hero letters */
+function heroProximity() {
+  const chars = $$(".big .ch"),
+    hero = $("#hero");
+  if (!hero || !chars.length) return () => {};
+  const radius = 210;
+  const onMove = (e) => {
+    chars.forEach((c) => {
+      const r = c.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      const k = Math.max(0, 1 - Math.hypot(dx, dy) / radius);
+      gsap.to(c, {
+        y: -k * 10,
+        scale: 1 + k * 0.055,
+        duration: 0.4,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+      c.classList.toggle("hot", k > 0.35);
+    });
+  };
+  const onLeave = () => {
+    chars.forEach((c) => {
+      gsap.to(c, {
+        y: 0,
+        scale: 1,
+        duration: 0.5,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+      c.classList.remove("hot");
+    });
+  };
+  hero.addEventListener("pointermove", onMove, { passive: true });
+  hero.addEventListener("pointerleave", onLeave);
+  return () => {
+    hero.removeEventListener("pointermove", onMove);
+    hero.removeEventListener("pointerleave", onLeave);
+  };
 }

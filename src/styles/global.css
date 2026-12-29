@@ -15,7 +15,7 @@
   --dline: rgba(248, 250, 252, 0.12);
   --dacc: #2563eb;
   --don: #ffffff;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 .dk {
   --bg: var(--dbg);
@@ -123,6 +123,46 @@ button {
   transform: scaleX(0);
   z-index: 80;
 }
+#cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 999px;
+  background: var(--acc);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--acc) 16%, transparent);
+  opacity: 0;
+  z-index: 95;
+  pointer-events: none;
+  display: none;
+  will-change: transform;
+  transition:
+    opacity 0.25s var(--ease),
+    width 0.32s var(--ease),
+    height 0.32s var(--ease),
+    margin 0.32s var(--ease),
+    background-color 0.32s var(--ease),
+    border-color 0.32s var(--ease),
+    box-shadow 0.32s var(--ease);
+}
+#cur.v {
+  opacity: 1;
+}
+#cur.g {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+  border: 1.5px solid var(--acc);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--acc) 8%, transparent);
+}
+@media (hover: hover) {
+  #cur {
+    display: block;
+  }
+}
 /* top bar */
 .topbar {
   position: fixed;
@@ -194,7 +234,7 @@ button {
   color: var(--bg);
 }
 .rbtn:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 /* buttons: smooth wipe on hover + crisp tactile feedback */
 .btn {
@@ -225,7 +265,7 @@ button {
   transform: none;
 }
 .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 .btn span {
   position: relative;
@@ -484,11 +524,14 @@ button {
   display: flex;
   flex-direction: column;
   transition:
-    transform 0.35s var(--ease),
-    border-color 0.35s var(--ease);
+    transform 0.42s var(--ease),
+    border-color 0.42s var(--ease),
+    box-shadow 0.42s var(--ease);
 }
 .pn:hover {
-  border-color: color-mix(in srgb, var(--acc) 35%, var(--line));
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--acc) 45%, var(--line));
+  box-shadow: 0 18px 40px -20px rgba(15, 23, 42, 0.16);
 }
 .pn > header {
   display: flex;
@@ -607,6 +650,13 @@ button {
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 28px 28px;
   overflow: hidden;
+}
+.pv > * {
+  transition: transform 0.48s var(--ease);
+  will-change: transform;
+}
+.pn:hover .pv > * {
+  transform: scale(1.03);
 }
 .ph {
   width: min(190px, 68%);
@@ -1006,7 +1056,8 @@ footer {
   z-index: 1;
 }
 .big .ch {
-  transition: color 0.25s;
+  transition: color 0.3s var(--ease);
+  will-change: transform;
 }
 .big .hot {
   color: var(--acc);
@@ -1183,7 +1234,14 @@ footer {
   background: none;
   color: var(--ink);
   text-transform: uppercase;
-  transition: 0.25s;
+  transition:
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    transform 0.2s var(--ease);
+}
+.term-chips button:active {
+  transform: scale(0.96);
 }
 .term-chips button:hover {
   background: var(--acc);

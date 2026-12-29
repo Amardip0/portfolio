@@ -32,6 +32,54 @@ export function TopBar({ onJump, onMenu }) {
   );
 }
 
+/** smooth 60fps Cobalt Blue custom cursor with lerp inertia (mouse devices only) */
+export function Cursor() {
+  useEffect(() => {
+    if (
+      typeof matchMedia === 'undefined' ||
+      !matchMedia('(hover:hover)').matches ||
+      matchMedia('(prefers-reduced-motion:reduce)').matches
+    ) return;
+    const el = document.getElementById('cur');
+    if (!el) return;
+    let tx = -100, ty = -100, cx = -100, cy = -100, raf = 0, visible = false;
+    const tick = () => {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      el.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      if (Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
+    };
+    const move = (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!visible) {
+        visible = true;
+        cx = tx;
+        cy = ty;
+        el.classList.add('v');
+      }
+      el.classList.toggle('g', !!e.target.closest?.('a,button,.pn,.srow,input,textarea'));
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const leave = () => {
+      visible = false;
+      el.classList.remove('v', 'g');
+    };
+    addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('pointerleave', leave);
+    return () => {
+      removeEventListener('pointermove', move);
+      document.removeEventListener('pointerleave', leave);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+  return <div id="cur" aria-hidden="true" />;
+}
+
 /** square back-to-top button: fills with scroll progress */
 export function ToTop({ onTop }) {
   const [show, setShow] = useState(false), fill = useRef(null);
