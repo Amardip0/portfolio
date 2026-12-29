@@ -344,8 +344,17 @@ export const Projects = () => (
                   </Btn>
                 </div>
               </div>
-              <div className="pv">
-                <V />
+              <div className={`pv${p.img ? " has-img" : ""}`}>
+                {p.img ? (
+                  <img
+                    className="pimg"
+                    src={p.img}
+                    alt={`${p.title} preview`}
+                    loading="lazy"
+                  />
+                ) : (
+                  <V />
+                )}
               </div>
             </div>
           </article>
