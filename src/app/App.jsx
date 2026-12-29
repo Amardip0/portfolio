@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
-import {
-  scrollToSection,
-  useReveal,
-  useScrollFlags,
-} from "../hooks/usePortfolioHooks.js";
+//import { Analytics } from "@vercel/analytics/next";
+import { glide, useAnimations, useLenis } from "../hooks/usePortfolioHooks.js";
 import {
   MenuOverlay,
   ProgressBar,
@@ -13,58 +10,72 @@ import {
 import {
   About,
   Contact,
+  FAQSec,
   Footer,
   GitHub,
   Hero,
   Journey,
+  Marquee,
+  Process,
   Projects,
+  Skills,
+  TerminalSec,
+  WhatIDo,
 } from "../sections/PortfolioSections.jsx";
 
 export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const { scrolled, showTop } = useScrollFlags();
-
-  useReveal();
-
+  const [menu, setMenu] = useState(false);
+  const lenis = useLenis(true);
+  useAnimations(true);
   useEffect(() => {
-    document.body.classList.toggle("lock", menuOpen);
-    return () => document.body.classList.remove("lock");
-  }, [menuOpen]);
-
+    document.body.classList.toggle("lock", menu);
+    if (lenis) menu ? lenis.stop() : lenis.start();
+  }, [menu, lenis]);
   useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const k = (e) => e.key === "Escape" && setMenu(false);
+    addEventListener("keydown", k);
+    return () => removeEventListener("keydown", k);
   }, []);
-
+  const jump = (id) => {
+    const t = document.getElementById(id);
+    if (!t) return;
+    glide(lenis, id === "hero" ? 0 : t);
+  };
+  const go = (id) => {
+    setMenu(false);
+    setTimeout(() => jump(id), 380);
+  };
   return (
     <>
-      <a className="skip-link" href="#main">
+      <a className="skip" href="#main">
         Skip to content
       </a>
       <ProgressBar />
       <TopBar
-        scrolled={scrolled}
-        onJump={scrollToSection}
-        onMenuOpen={() => setMenuOpen(true)}
+        onJump={jump}
+        onMenu={() => setMenu(true)}
       />
       <MenuOverlay
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        onJump={scrollToSection}
+        open={menu}
+        onClose={() => setMenu(false)}
+        onJump={go}
       />
-      <ToTop visible={showTop} onTop={() => scrollToSection("hero")} />
+      <ToTop onTop={() => jump("hero")} />
       <main id="main">
-        <Hero onJump={scrollToSection} />
+        <Hero />
+        <Marquee />
         <About />
+        <WhatIDo />
         <Projects />
-        <GitHub />
+        <Skills />
         <Journey />
+        <TerminalSec />
+        <Process />
+        <GitHub />
+        <FAQSec />
         <Contact />
       </main>
-      <Footer onJump={scrollToSection} />
+      <Footer />
     </>
   );
 }

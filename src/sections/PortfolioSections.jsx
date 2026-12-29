@@ -1,16 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import {
   ABOUT,
+  FAQ,
   GH_USER,
   JOURNEY,
   MARQUEE,
+  PROCESS,
   PROFILE,
   PROJECTS,
+  SERVICES,
   SKILLS,
   STATS,
 } from "../data/portfolioData.js";
-import { useReveal, useStickyStack } from "../hooks/usePortfolioHooks.js";
-import { Btn, NAV_ITEMS, SectionHeader } from "../components/CommonUI.jsx";
+import { Btn } from "../components/CommonUI.jsx";
 
 function Clock() {
   const fmt = () =>
@@ -20,215 +23,218 @@ function Clock() {
       minute: "2-digit",
       hour12: false,
     }).format(new Date());
-  const [time, setTime] = useState(fmt);
+  const [v, setV] = useState(fmt);
   useEffect(() => {
-    const id = setInterval(() => setTime(fmt()), 15000);
-    return () => clearInterval(id);
+    const i = setInterval(() => setV(fmt()), 15000);
+    return () => clearInterval(i);
   }, []);
-  return <>{time} IST</>;
+  return <>{v} IST</>;
 }
+const SecHead = ({ n, t }) => (
+  <div className="shead">
+    <b className="mono">{n}</b>
+    <i className="draw" />
+    <span className="mono" data-sc>
+      {t}
+    </span>
+  </div>
+);
 
-/* ---------- Project Preview Visuals (light, crisp architectural frames) ---------- */
-
-const WebPreview = ({ title }) => (
-  <div className="mockup mockup--web" aria-hidden="true">
-    <div className="mockup__bar">
-      <span />
-      <span />
-      <span />
-      <span className="mockup__url mono">{title.toLowerCase().replace(/\s+/g, "")}.app</span>
+const Music = () => (
+  <div className="ph">
+    <div className="mono">Now playing</div>
+    <div className="art" />
+    <div className="eq">
+      {Array.from({ length: 9 }, (_, i) => (
+        <i key={i} style={{ "--d": `${(i * 0.17) % 1}s` }} />
+      ))}
     </div>
-    <div className="mockup__body">
-      <div className="mockup__hero-block" />
-      <div className="mockup__grid3">
-        <div />
-        <div />
-        <div />
+    <div className="pbar">
+      <i />
+    </div>
+  </div>
+);
+const Web = () => (
+  <div className="vb">
+    <div className="bar">
+      <i />
+      <i />
+      <i />
+    </div>
+    <div className="bd">
+      <b />
+      <div className="g3">
+        <u />
+        <u />
+        <u />
       </div>
-      <div className="mockup__lines">
-        <span />
-        <span />
-      </div>
+      <s />
+      <s />
+      <s />
     </div>
   </div>
 );
-
-const StudentsPreview = () => (
-  <div className="mockup mockup--phone" aria-hidden="true">
-    <div className="mockup__phone-notch" />
-    <div className="mockup__phone-title mono">Student Records</div>
-    <div className="mockup__fields">
-      <span />
-      <span />
-      <span />
+const ML = () => (
+  <svg className="vc" viewBox="0 0 300 200" fill="none">
+    <g stroke="var(--line)">
+      {[40, 80, 120, 160].map((y) => (
+        <path key={y} d={`M0 ${y}H300`} />
+      ))}
+      {[75, 150, 225].map((x) => (
+        <path key={x} d={`M${x} 0V200`} />
+      ))}
+    </g>
+    {[
+      [20, 170],
+      [50, 150],
+      [70, 155],
+      [95, 120],
+      [120, 125],
+      [150, 95],
+      [175, 100],
+      [205, 65],
+      [235, 55],
+      [270, 30],
+    ].map((p) => (
+      <rect
+        key={p}
+        x={p[0] - 4}
+        y={p[1] - 4}
+        width="8"
+        height="8"
+        fill="var(--ink)"
+      />
+    ))}
+    <path
+      className="ln"
+      d="M10 178 C90 140 150 100 290 22"
+      stroke="var(--acc)"
+      strokeWidth="3"
+    />
+  </svg>
+);
+const Students = () => (
+  <div className="ph">
+    <div className="mono">Students</div>
+    <div className="fld">
+      <i />
+      <i />
+      <i />
     </div>
-    <div className="mockup__pill" />
-    <div className="mockup__list">
-      <span />
-      <span />
+    <div className="fbtn" />
+    <div className="rows">
+      <b />
+      <b />
+      <b />
     </div>
   </div>
 );
-
-const FoodPreview = () => (
-  <div className="mockup mockup--phone" aria-hidden="true">
-    <div className="mockup__phone-notch" />
-    <div className="mockup__phone-title mono">YummCart</div>
-    <div className="mockup__banner" />
-    <div className="mockup__grid2">
-      <div />
-      <div />
-      <div />
-      <div />
+const Food = () => (
+  <div className="ph">
+    <div className="mono">YummCart</div>
+    <div className="hero2" />
+    <div className="dishes">
+      <i />
+      <i />
+      <i />
+      <i />
+    </div>
+    <div className="nav4">
+      <b />
+      <b />
+      <b />
+      <b />
     </div>
   </div>
 );
-
-const MusicPreview = () => (
-  <div className="mockup mockup--phone mockup--dark" aria-hidden="true">
-    <div className="mockup__phone-notch" />
-    <div className="mockup__phone-title mono">Now Playing</div>
-    <div className="mockup__album" />
-    <div className="mockup__bars">
-      <span />
-      <span />
-      <span />
-      <span />
-      <span />
-    </div>
-    <div className="mockup__track" />
-  </div>
-);
-
-const PROJECT_VISUALS = {
-  web: WebPreview,
-  students: StudentsPreview,
-  food: FoodPreview,
-  music: MusicPreview,
+const VIS = {
+  music: Music,
+  web: Web,
+  ml: ML,
+  students: Students,
+  food: Food,
 };
-
-const HERO_PILLS = [
-  "React",
-  "Node.js",
-  "MongoDB",
-  "Express.js",
-  "Kotlin",
-  "Jetpack Compose",
-  "PHP",
-  "MySQL",
-  "Java",
-  "SQLite",
+const WORDS = [
+  "ZERO",
+  "ONE",
+  "TWO",
+  "THREE",
+  "FOUR",
+  "FIVE",
+  "SIX",
+  "SEVEN",
+  "EIGHT",
+  "NINE",
+  "TEN",
 ];
 
-/* ================= HERO + MARQUEE ================= */
-
-export function Hero({ onJump }) {
-  const handleJump = (e, id) => {
-    e.preventDefault();
-    onJump(id);
-  };
-
-  return (
-    <section id="hero" className="hero section-canvas">
-      <div className="container hero__inner">
-        <div className="hero__top hero-enter" style={{ "--d": "0ms" }}>
-          <span className="status-pill mono">
-            <span className="status-dot" aria-hidden="true" />
-            Available for work
-          </span>
-          <span className="hero__clock mono">
-            {PROFILE.city} &middot; <Clock />
-          </span>
+export const Hero = () => (
+  <section id="hero" className="sec">
+    <div className="hin">
+      <div className="hmeta mono">
+        <div>
+          <em>Based in</em>
+          {PROFILE.city}
         </div>
-
-        <h1 className="hero__title hero-enter" style={{ "--d": "80ms" }}>
-          I&apos;m {PROFILE.name} {PROFILE.surname}.
-        </h1>
-
-        <p className="hero__tagline hero-enter" style={{ "--d": "150ms" }}>
-          {PROFILE.tagline}
-        </p>
-
-        <div className="hero__grid">
-          <div className="hero__bio hero-enter" style={{ "--d": "220ms" }}>
-            <div className="hero__label mono">Full-Stack &amp; Android</div>
-            <p>{PROFILE.lead}</p>
-            <div className="hero__meta-row mono">
-              <span>MCA Student &middot; UTU</span>
-              <a href={PROFILE.resume} download className="hero__resume-link">
-                Resume PDF &darr;
-              </a>
-            </div>
-          </div>
-
-          <div className="hero__center hero-enter" style={{ "--d": "280ms" }}>
-            <div className="portrait-card">
-              <div className="portrait-card__top mono">
-                <span>PORTFOLIO &copy;26</span>
-                <span className="portrait-card__dot" aria-hidden="true" />
-              </div>
-              <div className="portrait-card__monogram" aria-hidden="true">
-                <span>AC</span>
-              </div>
-              <div className="portrait-card__info">
-                <strong>
-                  {PROFILE.name} {PROFILE.surname}
-                </strong>
-                <span>Full-Stack Web &amp; Native Android</span>
-              </div>
-            </div>
-
-            <div className="hero__cta">
-              <Btn
-                variant="dark"
-                href="#projects"
-                arrow="&rarr;"
-                onClick={(e) => handleJump(e, "projects")}
-              >
-                View My Work
-              </Btn>
-              <Btn
-                variant="light"
-                href="#contact"
-                onClick={(e) => handleJump(e, "contact")}
-              >
-                Let&apos;s Talk
-              </Btn>
-            </div>
-          </div>
-
-          <div className="hero__skills hero-enter" style={{ "--d": "340ms" }}>
-            <div className="hero__label mono">Core Stack</div>
-            <div className="skill-pills">
-              {HERO_PILLS.map((skill) => (
-                <span key={skill} className="skill-pill">
-                  {skill}
-                </span>
+        <div>
+          <em>Status</em>MCA, Semester 1
+        </div>
+        <div>
+          <em>Available for</em>
+          <span className="sdot" aria-hidden="true" />
+          Internships &amp; projects
+        </div>
+        <div>
+          <em>Local time</em>
+          <Clock />
+        </div>
+      </div>
+      <h1 className="big">
+        <span className="row r1">
+          <span>{PROFILE.name.toUpperCase()}</span>
+        </span>
+        <span className="row r2">
+          <span>{PROFILE.surname.toUpperCase()}</span>
+        </span>
+      </h1>
+      <div className="hfoot">
+        <div className="roles">
+          <div className="slot">
+            <div className="slot-in">
+              {[...PROFILE.roles, PROFILE.roles[0]].map((r, i) => (
+                <span key={i}>{r}</span>
               ))}
             </div>
           </div>
         </div>
+        <p>{PROFILE.tagline}</p>
+        <div className="cta">
+          <Btn p href="#work">
+            View projects &darr;
+          </Btn>
+          <Btn href={PROFILE.resume} download>
+            Download resume
+          </Btn>
+        </div>
       </div>
+    </div>
+    <div className="dim" />
+  </section>
+);
 
-      <Marquee />
-    </section>
-  );
-}
-
-export function Marquee() {
-  const base = MARQUEE.filter((w) => w !== "✦");
-  const items = [...base, ...base];
+export const Marquee = ({ reverse }) => {
+  const row = [...MARQUEE, ...MARQUEE];
   return (
-    <div className="marquee" aria-label="Core technologies">
-      <div className="marquee__track">
-        {[0, 1].map((copy) => (
-          <div className="marquee__group" key={copy} aria-hidden={copy === 1}>
-            {items.map((item, idx) => (
-              <span className="marquee__item mono" key={`${copy}-${idx}`}>
-                <span>{item}</span>
-                <span className="marquee__sep" aria-hidden="true">
-                  /
-                </span>
+    <div className="mqw cover">
+      <div
+        className="mqx"
+        style={reverse ? { animationDirection: "reverse" } : undefined}
+      >
+        {[0, 1].map((k) => (
+          <div key={k} className="mqr">
+            {row.map((w, i) => (
+              <span key={i} className={w === "✦" ? "sep" : i % 2 ? "out" : ""}>
+                {w === "✦" ? "/" : w}
               </span>
             ))}
           </div>
@@ -236,493 +242,263 @@ export function Marquee() {
       </div>
     </div>
   );
-}
+};
 
-/* ================= ABOUT ================= */
-
-export function About() {
-  return (
-    <section id="about" className="section section-canvas">
-      <div className="container">
-        <SectionHeader
-          index="01"
-          eyebrow="About"
-          title="Who's behind the code."
-          subtitle={PROFILE.lead}
-        />
-
-        <div className="about-grid">
-          {ABOUT.map(([label, heading, text], i) => (
-            <article
-              className="surface-card about-card"
-              key={label}
-              data-reveal=""
-              style={{ "--stagger": `${i * 70}ms` }}
-            >
-              <span className="about-card__label mono">{label}</span>
-              <h3>{heading}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className="stats-bar" data-reveal="">
-          {STATS.map(([num, label, decimals]) => (
-            <div className="stat-item" key={label}>
-              <strong className="stat-item__value">
-                {decimals ? Number(num).toFixed(decimals) : num}
-              </strong>
-              <span className="stat-item__label mono">{label}</span>
-            </div>
-          ))}
-          <div className="stat-item stat-item--resume">
-            <Btn variant="light" href={PROFILE.resume} download arrow="&darr;">
-              Resume PDF
-            </Btn>
-            <Btn variant="light" href={PROFILE.resumeDocx} download>
-              Word (.docx)
-            </Btn>
+export const About = () => (
+  <section id="about" className="sec cover">
+    <div className="wrap">
+      <SecHead n="01" t="About" />
+      <h2 className="h2">
+        WHO'S BEHIND
+        <br />
+        THE CODE.
+      </h2>
+      <p id="lead">{PROFILE.lead}</p>
+      <dl className="facts">
+        {ABOUT.map(([k, h, p]) => (
+          <div className="frow rv" key={k}>
+            <i className="draw" />
+            <dt className="mono">{k}</dt>
+            <dd>
+              <b>{h}</b>
+              <span>{p}</span>
+            </dd>
           </div>
-        </div>
-
-        <div className="toolkit-grid" data-reveal="">
-          {SKILLS.map(([group, , tags]) => (
-            <div className="surface-card toolkit-card" key={group}>
-              <h3 className="toolkit-card__title">{group}</h3>
-              <div className="toolkit-card__tags">
-                {tags.map((tag) => (
-                  <span key={tag} className="tag-chip">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+        ))}
+      </dl>
+      <div className="stats">
+        {STATS.map(([n, l, d]) => (
+          <div className="stat rv" key={l}>
+            <b data-n={n} data-d={d || 0}>
+              0
+            </b>
+            <span className="mono">{l}</span>
+          </div>
+        ))}
       </div>
-    </section>
-  );
-}
+    </div>
+  </section>
+);
 
-/* ================= PROJECTS ================= */
-
-export function Projects() {
-  return (
-    <section id="projects" className="section section-canvas">
-      <div className="container">
-        <SectionHeader
-          index="02"
-          eyebrow="Selected Work"
-          title="Projects built end to end."
-          subtitle="Full-stack web applications and native Android projects focused on clean architecture and practical workflows."
-        />
-
-        <div className="projects-grid">
-          {PROJECTS.map((project, i) => {
-            const Visual = PROJECT_VISUALS[project.v] || WebPreview;
-            return (
-              <article
-                className="surface-card project-card"
-                key={project.title}
-                data-reveal=""
-                style={{ "--stagger": `${(i % 2) * 80}ms` }}
-              >
-                <div className="project-card__media">
-                  <div className="project-card__zoom">
-                    <Visual title={project.title} />
+export const Projects = () => (
+  <section id="work" className="sec cover work">
+    <div className="reel">
+      <div className="rintro">
+        <SecHead n="03" t="Selected work" />
+        <h2 className="h2">
+          {WORDS[PROJECTS.length] || PROJECTS.length}
+          <br />
+          PROJECTS,
+          <br />
+          <span className="acc">END TO END.</span>
+        </h2>
+        <p className="mono hint">Keep scrolling &rarr;</p>
+      </div>
+      {PROJECTS.map((p, i) => {
+        const V = VIS[p.v];
+        return (
+          <article className="pn" key={p.title}>
+            <header>
+              <span className="pnum">0{i + 1}</span>
+              <span className="mono">{p.kind}</span>
+            </header>
+            <div className="pgrid">
+              <div className="pc">
+                <h3 className={p.title.length > 17 ? "long" : ""}>{p.title}</h3>
+                <p className="tg">{p.tag}</p>
+                <dl className="spec">
+                  <div>
+                    <dt className="mono">Languages</dt>
+                    <dd>{p.lang}</dd>
                   </div>
+                  <div>
+                    <dt className="mono">Team</dt>
+                    <dd>{p.team}</dd>
+                  </div>
+                  <div>
+                    <dt className="mono">My role</dt>
+                    <dd>{p.role}</dd>
+                  </div>
+                  <div>
+                    <dt className="mono">Built as</dt>
+                    <dd>{p.built}</dd>
+                  </div>
+                </dl>
+                <ul>
+                  {p.pts.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <div className="tags">
+                  {p.tech.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
                 </div>
-
-                <div className="project-card__body">
-                  <div className="project-card__meta mono">
-                    <span className="project-card__kind">{project.kind}</span>
-                    <span>{project.lang}</span>
-                  </div>
-
-                  <h3 className="project-card__title">{project.title}</h3>
-                  <p className="project-card__tag">{project.tag}</p>
-
-                  <ul className="project-card__points">
-                    {project.pts.slice(0, 3).map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-
-                  <div className="project-card__tech">
-                    {project.tech.map((t) => (
-                      <span key={t} className="tag-chip">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="project-card__actions">
-                    {project.live && (
-                      <Btn
-                        variant="primary"
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        arrow="&#8599;"
-                      >
-                        Live demo
-                      </Btn>
-                    )}
-                    <Btn
-                      variant={project.live ? "light" : "dark"}
-                      href={project.code}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      arrow="&#8599;"
-                    >
-                      Source code
+                <div className="acts">
+                  {p.live && (
+                    <Btn p href={p.live} target="_blank" rel="noopener">
+                      Live demo &#8599;
                     </Btn>
-                  </div>
+                  )}
+                  <Btn p={!p.live} href={p.code} target="_blank" rel="noopener">
+                    Source code &#8599;
+                  </Btn>
                 </div>
-              </article>
-            );
-          })}
-        </div>
+              </div>
+              <div className="pv">
+                <V />
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <div className="rbar">
+      <div className="rcount mono">
+        <b>01</b> / {String(PROJECTS.length).padStart(2, "0")}
       </div>
-    </section>
-  );
-}
+      <div className="rline">
+        <i />
+      </div>
+    </div>
+  </section>
+);
 
-/* ================= LIVE GITHUB REPOS ================= */
-
-export function GitHub() {
-  const [data, setData] = useState(null);
-  useReveal(data);
-
-  useEffect(() => {
-    let cancelled = false;
-    Promise.all([
-      fetch(`https://api.github.com/users/${GH_USER}`).then((r) =>
-        r.ok ? r.json() : null,
-      ),
-      fetch(
-        `https://api.github.com/users/${GH_USER}/repos?sort=updated&per_page=30`,
-      ).then((r) => (r.ok ? r.json() : [])),
-    ])
-      .then(([user, repos]) => {
-        if (!cancelled) {
-          setData({
-            user,
-            repos: (Array.isArray(repos) ? repos : [])
-              .filter((x) => !x.fork)
-              .slice(0, 6),
-          });
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setData({ user: null, repos: [] });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const formatDate = (iso) =>
-    new Date(iso).toLocaleDateString("en-IN", {
-      month: "short",
-      year: "numeric",
-    });
-
-  return (
-    <section id="github" className="section section-canvas">
-      <div className="container">
-        <div className="github-head">
-          <SectionHeader
-            index="03"
-            eyebrow="Open Source"
-            title="Live from GitHub."
-          />
-          <div className="github-head__actions" data-reveal="">
-            {data?.user && (
-              <span className="github-count mono">
-                {data.user.public_repos} Public Repos
-              </span>
-            )}
-            <Btn
-              variant="light"
-              href={PROFILE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              arrow="&#8599;"
-            >
-              Open GitHub
-            </Btn>
+export const Skills = () => (
+  <section id="skills" className="sec cover dk">
+    <div className="wrap">
+      <SecHead n="04" t="Toolkit" />
+      <h2 className="h2">
+        SKILLS &amp;
+        <br />
+        STACK.
+      </h2>
+      <div className="srows">
+        {SKILLS.map(([t, d, list], i) => (
+          <div className="srow rv" key={t}>
+            <span className="mono sn">0{i + 1}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+            <div className="chips">
+              {list.map((s) => (
+                <span key={s}>{s}</span>
+              ))}
+            </div>
           </div>
-        </div>
-
-        <div className="github-grid">
-          {!data &&
-            [0, 1, 2].map((i) => (
-              <div className="surface-card repo-card repo-card--skeleton" key={i}>
-                <span />
-                <span />
-                <span />
-              </div>
-            ))}
-
-          {data?.repos.map((repo, i) => (
-            <a
-              key={repo.id}
-              href={repo.html_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="surface-card repo-card"
-              data-reveal=""
-              style={{ "--stagger": `${(i % 3) * 60}ms` }}
-            >
-              <div className="repo-card__top">
-                <h3>{repo.name}</h3>
-                <span aria-hidden="true">&#8599;</span>
-              </div>
-              <p>{repo.description || "Repository on GitHub."}</p>
-              <div className="repo-card__meta mono">
-                <span>{repo.language || "Code"}</span>
-                <span>&#9733; {repo.stargazers_count}</span>
-                <span>{formatDate(repo.pushed_at)}</span>
-              </div>
-            </a>
-          ))}
-
-          {data && !data.repos.length && (
-            <p className="github-empty">
-              Public repositories from GitHub will appear here when available.
-            </p>
-          )}
-        </div>
+        ))}
       </div>
-    </section>
-  );
-}
+    </div>
+  </section>
+);
 
-/* ================= EXPERIENCE & JOURNEY (STICKY STACK) ================= */
-
-const JOURNEY_META = [
-  {
-    tone: "navy",
-    dates: "2023 – 2026",
-    location: "VNSGU · CGPA 7.45",
-    badge: "BCA",
-    bullets: [
-      "Strong core in data structures, DBMS, OOP and software engineering",
-      "Built academic PHP, MySQL and native Android projects",
-    ],
-  },
-  {
-    tone: "emerald",
-    dates: "Nov 2025 – Jan 2026",
-    location: "Chikhli, Gujarat · 120 hrs",
-    badge: "UI/UX",
-    bullets: [
-      "Designed web interfaces and wireframes in Figma",
-      "Implemented responsive website templates and layout systems",
-    ],
-  },
-  {
-    tone: "white",
-    dates: "2024 – 2026",
-    location: "Academic & Practical Builds",
-    badge: "BUILD",
-    bullets: [
-      "Shipped News Portal (PHP/MySQL/AJAX) with admin workflows",
-      "Built offline SQLite Android apps in Kotlin & Java",
-    ],
-  },
-  {
-    tone: "indigo",
-    dates: "2026 – 2028",
-    location: "Bardoli, Gujarat",
-    badge: "MCA",
-    bullets: [
-      "Advancing full-stack architecture with React, Node.js and MongoDB",
-      "Building real-time applications with Socket.IO and JWT auth",
-    ],
-  },
-  {
-    tone: "navy",
-    dates: "2026 & Beyond",
-    location: "Open to Internships & Roles",
-    badge: "NEXT",
-    bullets: [
-      "Focused on clean, fast production web & Android engineering",
-      "Ready to contribute to real-world product teams",
-    ],
-  },
-];
-
-export function Journey() {
-  const stackRef = useRef(null);
-  const cardRefs = useStickyStack(stackRef, JOURNEY.length);
-
-  return (
-    <section id="experience" className="section section-canvas">
-      <div className="container">
-        <SectionHeader
-          index="04"
-          eyebrow="Experience & Education"
-          title="Journey so far."
-          subtitle="Education, internship exposure, and hands-on engineering milestones."
-        />
-
-        <div className="sticky-stack" ref={stackRef}>
-          {JOURNEY.map(([label, title, summary], i) => {
-            const meta = JOURNEY_META[i] || JOURNEY_META[0];
-            return (
-              <article
-                key={title}
-                ref={(el) => {
-                  cardRefs.current[i] = el;
-                }}
-                className={`stack-card stack-card--${meta.tone}`}
-                style={{ "--stack-index": i }}
-              >
-                <div className="stack-card__content">
-                  <div className="stack-card__eyebrow mono">
-                    <span>0{i + 1}</span>
-                    <span>&middot;</span>
-                    <span>{label}</span>
-                  </div>
-                  <h3 className="stack-card__title">{title}</h3>
-                  <div className="stack-card__meta mono">
-                    <span>{meta.dates}</span>
-                    <span>&bull;</span>
-                    <span>{meta.location}</span>
-                  </div>
-                  <p className="stack-card__desc">{summary}</p>
-                  <ul className="stack-card__list">
-                    {meta.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="stack-card__visual" aria-hidden="true">
-                  <div className="stack-card__badge">
-                    <span className="mono">{meta.badge}</span>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+export const Journey = () => (
+  <section id="path" className="sec cover">
+    <div className="wrap">
+      <SecHead n="05" t="Journey" />
+      <h2 className="h2">
+        THE PATH
+        <br />
+        SO FAR.
+      </h2>
+      <div className="jt">
+        <div className="jl">
+          <i />
         </div>
+        {JOURNEY.map(([k, h, p], i) => (
+          <div className="ji rv" key={k}>
+            <span className="jk mono">
+              0{i + 1} &middot; {k}
+            </span>
+            <div>
+              <h3>{h}</h3>
+              <p>{p}</p>
+            </div>
+          </div>
+        ))}
       </div>
-    </section>
-  );
-}
-
-/* ================= CONTACT ================= */
+    </div>
+  </section>
+);
 
 export function Contact() {
-  const [status, setStatus] = useState("idle");
-
-  async function handleSubmit(e) {
+  const [s, setS] = useState("idle");
+  async function submit(e) {
     e.preventDefault();
     const form = e.currentTarget;
-    setStatus("sending");
+    setS("sending");
     try {
-      const response = await fetch("/api/contact", {
+      const r = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
-      const json = await response.json();
-      if (!response.ok || !json.ok) {
-        throw new Error(json.error || "failed");
-      }
-      setStatus("sent");
+      const j = await r.json();
+      if (!r.ok || !j.ok) throw new Error(j.error || "failed");
+      setS("sent");
       form.reset();
     } catch {
-      setStatus("error");
+      setS("error");
     }
   }
-
-  const directLinks = [
-    ["Email", PROFILE.email, `mailto:${PROFILE.email}`, false],
-    ["GitHub", "github.com/Amardip0", PROFILE.github, true],
-    ["LinkedIn", "linkedin.com/in/amardip-chaudhari", PROFILE.linkedin, true],
-    ["Resume", "Download PDF (ATS-friendly)", PROFILE.resume, "download"],
-    ["Resume", "Download Word (.docx)", PROFILE.resumeDocx, "download"],
+  const links = [
+    ["Email", PROFILE.email, `mailto:${PROFILE.email}`],
+    ["GitHub", "github.com/Amardip0", PROFILE.github],
+    ["LinkedIn", "linkedin.com/in/amardip-chaudhari", PROFILE.linkedin],
+    ["Resume", "Download PDF (ATS-friendly)", PROFILE.resume],
+    ["Resume", "Download Word (.docx)", PROFILE.resumeDocx],
   ];
-
   return (
-    <section id="contact" className="section section-canvas">
-      <div className="container">
-        <SectionHeader
-          index="05"
-          eyebrow="Contact"
-          title="Let's start a conversation."
-          subtitle="Open to internships, full-stack web projects, and Android development opportunities."
-        />
-
-        <div className="contact-grid">
-          <div className="contact-links" data-reveal="">
-            {directLinks.map(([label, value, href, mode]) => (
+    <section id="contact" className="sec cover dk">
+      <div className="wrap">
+        <SecHead n="10" t="Contact" />
+        <a className="say rv" href={`mailto:${PROFILE.email}`}>
+          <span>LET'S TALK</span>
+          <b>&#8599;</b>
+        </a>
+        <div className="cgrid">
+          <div className="clinks">
+            {links.map(([k, v, h]) => (
               <a
-                key={`${label}-${value}`}
-                href={href}
-                className="surface-card contact-link-card"
-                {...(mode === "download"
+                className="crow rv"
+                key={k + v}
+                href={h}
+                {...(k === "Resume"
                   ? { download: true }
-                  : mode
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
+                  : k === "Email"
+                    ? {}
+                    : { target: "_blank", rel: "noopener" })}
               >
-                <div>
-                  <span className="contact-link-card__label mono">{label}</span>
-                  <strong className="contact-link-card__val">{value}</strong>
-                </div>
-                <span className="contact-link-card__arrow" aria-hidden="true">
-                  &rarr;
-                </span>
+                <i className="draw" />
+                <span className="mono">{k}</span>
+                <span>{v}</span>
+                <b>&rarr;</b>
               </a>
             ))}
           </div>
-
-          <form
-            className="surface-card contact-form"
-            onSubmit={handleSubmit}
-            data-reveal=""
-          >
-            <div className="contact-form__head mono">Send a direct message</div>
-
-            <label className="field">
-              <span className="mono">Name</span>
-              <input
-                name="name"
-                placeholder="Your name"
-                required
-                minLength={2}
-                maxLength={100}
-              />
-            </label>
-
-            <label className="field">
-              <span className="mono">Email</span>
-              <input
-                name="email"
-                type="email"
-                placeholder="you@example.com"
-                required
-                maxLength={200}
-              />
-            </label>
-
-            <label className="field">
-              <span className="mono">Message</span>
-              <textarea
-                name="message"
-                placeholder="Tell me about your project or role"
-                required
-                minLength={5}
-                maxLength={2000}
-                rows={4}
-              />
-            </label>
-
+          <form className="cf rv" onSubmit={submit}>
+            <div className="mono">Or leave a message</div>
+            <input
+              name="name"
+              placeholder="Your name"
+              required
+              minLength={2}
+              maxLength={100}
+            />
+            <input
+              name="email"
+              type="email"
+              placeholder="Your email"
+              required
+              maxLength={200}
+            />
+            <textarea
+              name="message"
+              placeholder="Tell me about your project or role"
+              required
+              minLength={5}
+              maxLength={2000}
+              rows={3}
+            />
             <input
               name="website"
               className="hp"
@@ -730,25 +506,18 @@ export function Contact() {
               autoComplete="off"
               aria-hidden="true"
             />
-
-            <Btn
-              variant="primary"
-              type="submit"
-              disabled={status === "sending"}
-              arrow="&rarr;"
-            >
-              {status === "sending" ? "Sending…" : "Send Message"}
+            <Btn p disabled={s === "sending"}>
+              {s === "sending" ? "Sending…" : "Send message →"}
             </Btn>
-
-            {status === "sent" && (
-              <p className="form-msg form-msg--ok">
-                Thanks! Your message was saved. I&apos;ll reply soon.
+            {s === "sent" && (
+              <p className="ok">
+                Thanks! Your message was saved. I'll reply soon.
               </p>
             )}
-            {status === "error" && (
-              <p className="form-msg form-msg--err">
-                Couldn&apos;t send right now. Please email me directly at{" "}
-                <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>.
+            {s === "error" && (
+              <p className="er">
+                Couldn't send right now. Please email me directly:{" "}
+                <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
               </p>
             )}
           </form>
@@ -758,83 +527,380 @@ export function Contact() {
   );
 }
 
-/* ================= FOOTER (#0A0D12 OBSIDIAN) ================= */
+export const Footer = () => (
+  <footer className="cover dk">
+    <div className="fbig" aria-hidden="true">
+      AMARDIP
+    </div>
+    <div className="frow2 mono">
+      <span>&copy; 2026 Amardip Chaudhari</span>
+      <span>{PROFILE.city}</span>
+    </div>
+  </footer>
+);
 
-export function Footer({ onJump }) {
-  const handleJump = (e, id) => {
-    e.preventDefault();
-    onJump(id);
-  };
-
-  return (
-    <footer className="footer">
-      <div className="container footer__inner">
-        <div className="footer__top">
-          <div className="footer__status mono">
-            <span className="status-dot" aria-hidden="true" />
-            AVAILABLE FOR PROJECTS
-          </div>
-          <h2 className="footer__heading">Let&apos;s build something memorable.</h2>
-          <div className="footer__cta-row">
-            <a className="footer__email" href={`mailto:${PROFILE.email}`}>
-              {PROFILE.email}
-            </a>
-            <Btn
-              variant="coral"
-              href="#contact"
-              arrow="&#8599;"
-              onClick={(e) => handleJump(e, "contact")}
-            >
-              Start a Project
-            </Btn>
-          </div>
-        </div>
-
-        <div className="footer__nav-row">
-          <nav className="footer__nav" aria-label="Footer">
-            {NAV_ITEMS.map(({ id, label }) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                onClick={(e) => handleJump(e, id)}
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="footer__social">
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </a>
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </a>
-            <a href={PROFILE.resume} download>
-              Resume
-            </a>
-          </div>
-        </div>
-
-        <div className="footer__watermark" aria-hidden="true">
-          {PROFILE.name.toUpperCase()}
-        </div>
-
-        <div className="footer__bottom mono">
-          <span>
-            &copy; 2026 {PROFILE.name} {PROFILE.surname}
+export const WhatIDo = () => (
+  <section id="services" className="sec cover dk wi">
+    <div className="wi-bg" aria-hidden="true">
+      WHAT I DO
+    </div>
+    <div className="wi-stage">
+      <div className="wi-top">
+        <SecHead n="02" t="What I do" />
+      </div>
+      <div className="wi-list">
+        {SERVICES.map(([t, d, chips], i) => (
+          <article className="wi-item" key={t}>
+            <span className="wi-n">0{i + 1}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+            <div className="chips">
+              {chips.map((c) => (
+                <span key={c}>{c}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+      <aside className="wi-side mono">
+        {SERVICES.map((x, i) => (
+          <span key={x[0]}>
+            0{i + 1} {x[0]}
           </span>
-          <span>{PROFILE.city}</span>
+        ))}
+      </aside>
+      <div className="wi-count mono">
+        <b>01</b> / 0{SERVICES.length}
+      </div>
+    </div>
+  </section>
+);
+
+export const Process = () => (
+  <section id="process" className="sec cover">
+    <div className="wrap">
+      <SecHead n="07" t="Process" />
+      <h2 className="h2">
+        HOW I<br />
+        WORK.
+      </h2>
+      <div className="pr">
+        <div className="pline">
+          <i />
+        </div>
+        {PROCESS.map(([t, d], i) => (
+          <div className="ps rv" key={t}>
+            <span className="pnode" />
+            <b className="psn">0{i + 1}</b>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+/** Interactive terminal: types a first command by itself, then answers real commands. */
+export function TerminalSec() {
+  const [lines, setLines] = useState([
+    ["sys", 'Type a command or tap a chip below. Try "help".'],
+  ]);
+  const [val, setVal] = useState(""),
+    body = useRef(null),
+    seen = useRef(false),
+    root = useRef(null);
+  const out = {
+    help: () => [
+      "Commands: about, skills, projects, experience, education, contact, resume, clear",
+    ],
+    about: () => [PROFILE.lead],
+    skills: () => SKILLS.map(([t, , l]) => `${t.padEnd(13)} ${l.join(", ")}`),
+    projects: () =>
+      PROJECTS.map((p, i) => `0${i + 1}  ${p.title.padEnd(24)} ${p.lang}`),
+    experience: () => [
+      "Web Design / UI-UX Intern   Preyan Technosys, Chikhli, Gujarat",
+      "Nov 2025 - Jan 2026         120 hours",
+    ],
+    education: () => [
+      "MCA  2026-2028 (pursuing)   Uka Tarsadia University, Bardoli",
+      "BCA  2023-2026  CGPA 7.45   CASPS, VNSGU",
+    ],
+    contact: () => [
+      `email     ${PROFILE.email}`,
+      `github    ${PROFILE.github}`,
+      `linkedin  ${PROFILE.linkedin}`,
+    ],
+    resume: () => {
+      const a = document.createElement("a");
+      a.href = PROFILE.resume;
+      a.download = "";
+      a.click();
+      return ["Downloading resume…"];
+    },
+  };
+  const run = (raw) => {
+    const c = raw.trim().toLowerCase();
+    if (!c) return;
+    if (c === "clear") {
+      setLines([]);
+      return;
+    }
+    setLines((l) => [
+      ...l,
+      ["cmd", c],
+      ...(out[c] ? out[c]() : [`command not found: ${c}. Type "help".`]).map(
+        (t) => ["out", t],
+      ),
+    ]);
+  };
+  useEffect(() => {
+    const el = body.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [lines]);
+  useEffect(() => {
+    // type the first command when the section scrolls into view
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || seen.current) return;
+        seen.current = true;
+        io.disconnect();
+        const w = "about";
+        let i = 0;
+        const t = setInterval(() => {
+          i++;
+          setVal(w.slice(0, i));
+          if (i === w.length) {
+            clearInterval(t);
+            setTimeout(() => {
+              run(w);
+              setVal("");
+            }, 350);
+          }
+        }, 110);
+      },
+      { threshold: 0.45 },
+    );
+    io.observe(root.current);
+    return () => io.disconnect();
+  }, []); // eslint-disable-line
+  return (
+    <section id="terminal" className="sec cover dk">
+      <div className="wrap" ref={root}>
+        <SecHead n="06" t="Terminal" />
+        <h2 className="h2">
+          ASK ME
+          <br />
+          <span className="acc">ANYTHING.</span>
+        </h2>
+        <div className="term rv">
+          <div className="term-bar">
+            <i />
+            <i />
+            <i />
+            <span className="mono">amardip@portfolio ~ %</span>
+          </div>
+          <div
+            className="term-body"
+            ref={body}
+            onClick={() => document.getElementById("tin")?.focus()}
+          >
+            {lines.map(([k, t], i) => (
+              <div key={i} className={"tl-" + k}>
+                {k === "cmd" && <b>$ </b>}
+                {t}
+              </div>
+            ))}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                run(val);
+                setVal("");
+              }}
+              className="tline"
+            >
+              <b>$ </b>
+              <input
+                id="tin"
+                value={val}
+                onChange={(e) => setVal(e.target.value)}
+                autoComplete="off"
+                spellCheck="false"
+                aria-label="terminal command"
+              />
+              <i className="caret" />
+            </form>
+          </div>
+          <div className="term-chips">
+            {Object.keys(out)
+              .concat("clear")
+              .map((c) => (
+                <button key={c} onClick={() => run(c)}>
+                  {c}
+                </button>
+              ))}
+          </div>
         </div>
       </div>
-    </footer>
+    </section>
+  );
+}
+
+export function GitHub() {
+  const [d, setD] = useState(null),
+    root = useRef(null);
+  useEffect(() => {
+    let off = false;
+    Promise.all([
+      fetch(`https://api.github.com/users/${GH_USER}`).then((r) =>
+        r.ok ? r.json() : null,
+      ),
+      fetch(
+        `https://api.github.com/users/${GH_USER}/repos?sort=updated&per_page=30`,
+      ).then((r) => (r.ok ? r.json() : [])),
+    ])
+      .then(([u, r]) => {
+        if (!off)
+          setD({
+            u,
+            repos: (Array.isArray(r) ? r : [])
+              .filter((x) => !x.fork)
+              .slice(0, 6),
+          });
+      })
+      .catch(() => {
+        if (!off) setD({ u: null, repos: [] });
+      });
+    return () => {
+      off = true;
+    };
+  }, []);
+  useLayoutEffect(() => {
+    if (!d || !d.repos.length) return;
+    const ctx = gsap.context(() => {
+      gsap.from(".repo", {
+        y: 60,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".repos", start: "top 88%" },
+      });
+    }, root);
+    return () => ctx.revert();
+  }, [d]);
+  const fmt = (x) =>
+    new Date(x).toLocaleDateString("en-IN", {
+      month: "short",
+      year: "numeric",
+    });
+  return (
+    <section id="github" className="sec cover dk">
+      <div className="wrap" ref={root}>
+        <SecHead n="08" t="Open source" />
+        <h2 className="h2">
+          LIVE FROM
+          <br />
+          <span className="acc">GITHUB.</span>
+        </h2>
+        <div className="ghh rv">
+          <div className="ghs">
+            {d?.u && (
+              <>
+                <div>
+                  <b>{d.u.public_repos}</b>
+                  <span className="mono">Public repos</span>
+                </div>
+              </>
+            )}
+          </div>
+          <Btn p href={PROFILE.github} target="_blank" rel="noopener">
+            Open GitHub &#8599;
+          </Btn>
+        </div>
+        <div className="repos">
+          {!d &&
+            [0, 1, 2].map((i) => (
+              <div className="repo sk" key={i}>
+                <i />
+                <i />
+                <i />
+              </div>
+            ))}
+          {d?.repos.map((r) => (
+            <a
+              className="repo"
+              key={r.id}
+              href={r.html_url}
+              target="_blank"
+              rel="noopener"
+            >
+              <h3>{r.name}</h3>
+              <p>{r.description || "No description yet."}</p>
+              <div className="rmeta mono">
+                <span>{r.language || "Code"}</span>
+                <span>&#9733; {r.stargazers_count}</span>
+                <span>{fmt(r.pushed_at)}</span>
+              </div>
+            </a>
+          ))}
+          {d && !d.repos.length && (
+            <p className="nogh">
+              Your public repositories appear here automatically as soon as you
+              publish them on GitHub.
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FAQSec() {
+  const [o, setO] = useState(0),
+    refs = useRef([]);
+  useLayoutEffect(() => {
+    refs.current.forEach(
+      (el, i) =>
+        el &&
+        gsap.to(el, {
+          height: o === i ? "auto" : 0,
+          duration: 0.55,
+          ease: "power3.inOut",
+        }),
+    );
+  }, [o]);
+  return (
+    <section id="faq" className="sec cover">
+      <div className="wrap">
+        <SecHead n="09" t="Questions" />
+        <h2 className="h2">
+          GOOD TO
+          <br />
+          KNOW.
+        </h2>
+        <div className="faq">
+          {FAQ.map(([q, a], i) => (
+            <div className={"fa rv" + (o === i ? " on" : "")} key={q}>
+              <button
+                className="fq"
+                onClick={() => setO(o === i ? -1 : i)}
+                aria-expanded={o === i}
+              >
+                <span>{q}</span>
+                <b className="plus">+</b>
+              </button>
+              <div
+                className="fa-b"
+                ref={(el) => (refs.current[i] = el)}
+                style={{ height: i === 0 ? "auto" : 0 }}
+              >
+                <p>{a}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

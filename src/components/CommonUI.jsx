@@ -1,203 +1,68 @@
-import { useRef } from "react";
-import { PROFILE } from "../data/portfolioData.js";
-import { useScrollProgress } from "../hooks/usePortfolioHooks.js";
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { PROFILE } from '../data/portfolioData.js';
+import { MOTION, setMotion } from '../hooks/usePortfolioHooks.js';
 
-export const NAV_ITEMS = [
-  { id: "hero", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
-];
+export const ProgressBar = () => <div id="bar" />;
 
-/**
- * Hairline 2px Cobalt Blue scroll progress indicator fixed at the top edge.
- */
-export function ProgressBar() {
-  const barRef = useRef(null);
-  useScrollProgress(barRef);
-  return <div className="scroll-progress" ref={barRef} aria-hidden="true" />;
-}
+/** switches between full animations and the gentle "lite" mode (remembered, page reloads once) */
+export const MotionToggle = ({ className = '' }) => (
+  <button className={'mot mono ' + className} onClick={() => setMotion(MOTION === 'full' ? 'lite' : 'full')} title="Switch animations between full and lite" aria-label={`Animations: ${MOTION}. Tap to switch`}>
+    <i />Motion: {MOTION === 'full' ? 'Full' : 'Lite'}
+  </button>
+);
 
-/**
- * Tactile pill button with optional arrow slide micro-interaction.
- */
-export function Btn({
-  variant = "dark",
-  href,
-  arrow,
-  className = "",
-  children,
-  ...rest
-}) {
-  const Comp = href ? "a" : "button";
-  const classes = `pill-btn pill-btn--${variant} ${className}`.trim();
+export const Btn = ({ p, href, children, ...r }) => {
+  const C = href ? 'a' : 'button';
+  return <C className={'btn' + (p ? ' p' : '')} href={href} {...r}><span>{children}</span></C>;
+};
+
+export function TopBar({ onJump, onMenu }) {
+  const go = (e) => { e.preventDefault(); onJump(e.currentTarget.getAttribute('href').slice(1)); };
   return (
-    <Comp className={classes} href={href} {...rest}>
-      <span>{children}</span>
-      {arrow && (
-        <span className="pill-btn__arrow" aria-hidden="true">
-          {arrow}
-        </span>
-      )}
-    </Comp>
-  );
-}
-
-/**
- * Standard editorial section header with mono index + crisp title.
- */
-export function SectionHeader({ index, eyebrow, title, subtitle }) {
-  return (
-    <div className="section-head" data-reveal="">
-      <div className="section-eyebrow mono">
-        <span className="section-index">{index}</span>
-        <span>/</span>
-        <span>{eyebrow}</span>
-      </div>
-      <h2 className="section-title">{title}</h2>
-      {subtitle && <p className="section-subtitle">{subtitle}</p>}
-    </div>
-  );
-}
-
-/**
- * Minimal top navigation bar: logo badge + name left, links center, blue CTA right.
- */
-export function TopBar({ scrolled, onJump, onMenuOpen }) {
-  const handleLink = (e, id) => {
-    e.preventDefault();
-    onJump(id);
-  };
-
-  return (
-    <header className={`topbar ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="topbar__inner">
-        <a
-          className="brand"
-          href="#hero"
-          onClick={(e) => handleLink(e, "hero")}
-        >
-          <span className="brand__badge" aria-hidden="true">
-            AC
-          </span>
-          <span className="brand__name">
-            {PROFILE.name} {PROFILE.surname}
-          </span>
-        </a>
-
-        <nav className="topbar__nav" aria-label="Primary">
-          {NAV_ITEMS.map(({ id, label }) => (
-            <a
-              key={id}
-              className="topbar__link"
-              href={`#${id}`}
-              onClick={(e) => handleLink(e, id)}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="topbar__actions">
-          <Btn
-            variant="primary"
-            href="#contact"
-            onClick={(e) => handleLink(e, "contact")}
-            className="topbar__cta"
-          >
-            Contact Me
-          </Btn>
-          <button
-            type="button"
-            className="menu-toggle"
-            onClick={onMenuOpen}
-            aria-label="Open navigation menu"
-          >
-            <span />
-            <span />
-          </button>
-        </div>
+    <header className="topbar">
+      <a className="brand mono" href="#hero" onClick={go}><span className="bf">AMARDIP CHAUDHARI</span><span className="bs">AC</span> <span className="c">&copy;26</span></a>
+      <nav>{[['about', 'About'], ['services', 'Services'], ['work', 'Work'], ['skills', 'Skills'], ['path', 'Journey'], ['contact', 'Contact']].map(([id, l], i) => <a key={id} href={`#${id}`} onClick={go}><i>0{i + 1}</i>{l}</a>)}</nav>
+      <div className="tools">
+        <MotionToggle className="hide-sm" />
+        <a className="rbtn mono" href={PROFILE.resume} download>Resume &darr;</a>
+        <button className="mbtn mono" onClick={onMenu} aria-label="Open menu">Menu<i className="ham"><b /><b /></i></button>
       </div>
     </header>
   );
 }
 
-/**
- * Clean full-screen mobile navigation drawer.
- */
-export function MenuOverlay({ open, onClose, onJump }) {
-  const handleJump = (e, id) => {
-    e.preventDefault();
-    onClose();
-    onJump(id);
-  };
-
-  return (
-    <div
-      className={`mobile-menu ${open ? "is-open" : ""}`}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Mobile navigation"
-      aria-hidden={!open}
-    >
-      <div className="mobile-menu__head">
-        <span className="brand">
-          <span className="brand__badge" aria-hidden="true">
-            AC
-          </span>
-          <span className="brand__name">
-            {PROFILE.name} {PROFILE.surname}
-          </span>
-        </span>
-        <button
-          type="button"
-          className="mobile-menu__close"
-          onClick={onClose}
-          aria-label="Close navigation menu"
-        >
-          &times;
-        </button>
-      </div>
-
-      <nav className="mobile-menu__links" aria-label="Mobile">
-        {NAV_ITEMS.map(({ id, label }, i) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            className="mobile-menu__link"
-            onClick={(e) => handleJump(e, id)}
-          >
-            <span className="mono">0{i + 1}</span>
-            <span>{label}</span>
-          </a>
-        ))}
-      </nav>
-
-      <div className="mobile-menu__foot">
-        <Btn variant="primary" href={PROFILE.resume} download>
-          Download Resume (PDF)
-        </Btn>
-        <a className="mobile-menu__email" href={`mailto:${PROFILE.email}`}>
-          {PROFILE.email}
-        </a>
-      </div>
-    </div>
-  );
+/** square back-to-top button: fills with scroll progress */
+export function ToTop({ onTop }) {
+  const [show, setShow] = useState(false), fill = useRef(null);
+  useEffect(() => { const f = () => { const m = document.documentElement.scrollHeight - innerHeight; setShow(scrollY > 900); if (fill.current) fill.current.style.transform = `scaleY(${m > 0 ? scrollY / m : 0})`; }; addEventListener('scroll', f, { passive: true }); f(); return () => removeEventListener('scroll', f); }, []);
+  return <button className={'totop' + (show ? ' show' : '')} onClick={onTop} aria-label="Back to top"><i ref={fill} /><span>&uarr;</span></button>;
 }
 
-/**
- * Subtle back-to-top floating button.
- */
-export function ToTop({ visible, onTop }) {
+const MENU = [['about', 'About'], ['services', 'Services'], ['work', 'Work'], ['skills', 'Skills'], ['path', 'Journey'], ['terminal', 'Terminal'], ['contact', 'Contact']];
+/** full-screen menu for tablets and phones: wipes down, links rise in one by one */
+export function MenuOverlay({ open, onClose, onJump }) {
+  const root = useRef(null), first = useRef(true);
+  useEffect(() => {
+    const el = root.current; if (!el) return;
+    if (first.current) { first.current = false; return; }
+    gsap.killTweensOf(el);
+    if (open) {
+      gsap.set(el, { display: 'flex' });
+      gsap.fromTo(el, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.7, ease: 'power4.inOut' });
+      gsap.fromTo(el.querySelectorAll('.mi'), { yPercent: 110 }, { yPercent: 0, stagger: 0.06, duration: 0.8, ease: 'power4.out', delay: 0.3 });
+      gsap.fromTo(el.querySelectorAll('.mfoot > *'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: 0.08, duration: 0.6, delay: 0.7 });
+    } else gsap.to(el, { clipPath: 'inset(0 0 100% 0)', duration: 0.55, ease: 'power4.inOut', onComplete: () => gsap.set(el, { display: 'none' }) });
+  }, [open]);
   return (
-    <button
-      type="button"
-      className={`to-top ${visible ? "is-visible" : ""}`}
-      onClick={onTop}
-      aria-label="Back to top"
-    >
-      &uarr;
-    </button>
+    <div className="menu dk" ref={root} role="dialog" aria-label="Menu" aria-hidden={!open}>
+      <button className="mclose mono" onClick={onClose}>Close &times;</button>
+      <nav>{MENU.map(([id, l], i) => <span className="mrow" key={id}><a className="mi" href={`#${id}`} onClick={(e) => { e.preventDefault(); onJump(id); }}><i>0{i + 1}</i>{l}</a></span>)}</nav>
+      <div className="mfoot">
+        <MotionToggle />
+        <a className="mono" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+        <a className="mono" href={PROFILE.resume} download>Resume &darr;</a>
+      </div>
+    </div>
   );
 }
