@@ -350,7 +350,10 @@ export const Projects = () => (
                     className="pimg"
                     src={p.img}
                     alt={`${p.title} preview`}
-                    loading="lazy"
+                    width={960}
+                    height={504}
+                    loading="eager"
+                    decoding="async"
                   />
                 ) : (
                   <V />

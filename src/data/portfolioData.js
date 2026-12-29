@@ -1,3 +1,7 @@
+import schoolSphereImg from "../assets/projects/schoolsphere.jpg";
+import lifeFlowImg from "../assets/projects/lifeflow.jpg";
+import newsHubImg from "../assets/projects/newshub.jpg";
+
 /* ================= PERSONAL PROFILE ================= */
 
 const GH = "https://github.com/Amardip0";
@@ -217,7 +221,7 @@ export const PROJECTS = [
     tag: "A unified digital campus for Chetwode Crest Academy connecting admins, teachers, students and parents.",
     kind: "Full-stack web app",
     v: "web",
-    img: "/projects/schoolsphere.png",
+    img: schoolSphereImg,
     lang: "JavaScript",
     team: "Personal project",
     role: "Full-stack developer",
@@ -246,7 +250,7 @@ export const PROJECTS = [
     tag: "Real-time blood donation, live donor matching across 1,450+ cities and emergency dispatch network.",
     kind: "Full-stack web app",
     v: "web",
-    img: "/projects/lifeflow.png",
+    img: lifeFlowImg,
     lang: "JavaScript",
     team: "Personal project",
     role: "Full-stack developer",
@@ -267,7 +271,7 @@ export const PROJECTS = [
     tag: "A dynamic verified news portal covering World, Business, Technology, Health and Sports.",
     kind: "Web app",
     v: "web",
-    img: "/projects/newshub.png",
+    img: newsHubImg,
     lang: "PHP, JavaScript, SQL",
     team: "Academic project, BCA",
     role: "Full-stack developer",
