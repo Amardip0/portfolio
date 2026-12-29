@@ -454,7 +454,7 @@ export function Contact() {
   const links = [
     ["Email", PROFILE.email, `mailto:${PROFILE.email}`],
     ["GitHub", "github.com/Amardip0", PROFILE.github],
-    ["LinkedIn", "linkedin.com/in/amardip-chaudhari", PROFILE.linkedin],
+    ["LinkedIn", "linkedin.com/in/amardip911", PROFILE.linkedin],
     ["Resume", "Download PDF (ATS-friendly)", PROFILE.resume],
     ["Resume", "Download Word (.docx)", PROFILE.resumeDocx],
   ];

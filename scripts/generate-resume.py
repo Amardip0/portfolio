@@ -37,7 +37,7 @@ CONTACT = [
     ("Chikhli, Gujarat, India", None),
     ("amardip1109@gmail.com", "mailto:amardip1109@gmail.com"),
     ("https://amardip.me", "https://amardip.me"),
-    ("linkedin.com/in/amardip-chaudhari-688b5432b", "https://www.linkedin.com/in/amardip-chaudhari-688b5432b"),
+    ("linkedin.com/in/amardip911", "https://www.linkedin.com/in/amardip911/"),
     ("github.com/Amardip0", "https://github.com/Amardip0"),
 ]
 

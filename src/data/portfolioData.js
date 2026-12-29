@@ -12,7 +12,7 @@ export const PROFILE = {
   city: "Chikhli, Gujarat, India",
   email: "amardip1109@gmail.com",
   github: GH,
-  linkedin: "https://www.linkedin.com/in/amardip-chaudhari-688b5432b",
+  linkedin: "https://www.linkedin.com/in/amardip911/",
   site: "https://amardipchaudhari.vercel.app",
   resume: "/Amardip_Chaudhari_Resume.pdf",
   resumeDocx: "/Amardip_Chaudhari_Resume.docx",
