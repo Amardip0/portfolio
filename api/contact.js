@@ -14,20 +14,26 @@ async function getDb() {
   return client.db(process.env.MONGODB_DB || "portfolio");
 }
 
-function getMailer() {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
+const cleanEnv = (value = "") =>
+  String(value).trim().replace(/^['"]|['"]$/g, "");
 
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+function getMailer() {
+  const host = cleanEnv(process.env.SMTP_HOST);
+  const port = Number(cleanEnv(process.env.SMTP_PORT) || 465);
+  const user = cleanEnv(process.env.SMTP_USER);
+  const pass = cleanEnv(process.env.SMTP_PASS);
+
+  if (!host || !user || !pass) {
     throw new Error("SMTP environment variables are not configured");
   }
 
   return nodemailer.createTransport({
-    host: SMTP_HOST,
-    port: Number(SMTP_PORT || 465),
-    secure: Number(SMTP_PORT || 465) === 465,
+    host,
+    port,
+    secure: port === 465,
     auth: {
-      user: SMTP_USER,
-      pass: SMTP_PASS,
+      user,
+      pass,
     },
   });
 }
@@ -81,7 +87,7 @@ export default async function handler(req, res) {
     const transporter = getMailer();
 
     await transporter.sendMail({
-      from: process.env.SMTP_FROM || process.env.SMTP_USER,
+      from: cleanEnv(process.env.SMTP_FROM) || cleanEnv(process.env.SMTP_USER),
       to: "amardip1109@gmail.com",
       replyTo: cleanEmail,
       subject: `Portfolio contact message from ${cleanName}`,
