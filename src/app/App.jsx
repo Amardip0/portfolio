@@ -12,7 +12,6 @@ import {
   Contact,
   FAQSec,
   Footer,
-  GitHub,
   Hero,
   Journey,
   Marquee,
@@ -71,7 +70,6 @@ export default function App() {
         <Journey />
         <TerminalSec />
         <Process />
-        <GitHub />
         <FAQSec />
         <Contact />
       </main>

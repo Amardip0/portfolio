@@ -236,7 +236,7 @@ export const PROJECTS = [
       "Socket.IO",
       "JWT",
     ],
-    live: "",
+    live: "https://school.amardip.me",
     code: `${GH}/SchoolSphere`,
   },
 
@@ -256,7 +256,7 @@ export const PROJECTS = [
       "Optional email verification",
     ],
     tech: ["React", "Express", "MongoDB", "Mongoose", "Socket.IO", "JWT"],
-    live: "",
+    live: "https://lifeflow.amardip.me/",
     code: `${GH}/blood-donation`,
   },
 
@@ -276,7 +276,7 @@ export const PROJECTS = [
       "Email workflows for approvals and notifications",
     ],
     tech: ["PHP", "MySQL", "AJAX", "HTML", "CSS"],
-    live: "https://adnews.vercel.app/",
+    live: "https://news.amardip.me",
     code: `${GH}/news-portal`,
   },
 

@@ -3,7 +3,6 @@ import gsap from "gsap";
 import {
   ABOUT,
   FAQ,
-  GH_USER,
   JOURNEY,
   MARQUEE,
   PROCESS,
@@ -336,11 +335,11 @@ export const Projects = () => (
                 </div>
                 <div className="acts">
                   {p.live && (
-                    <Btn p href={p.live} target="_blank" rel="noopener">
-                      Live demo &#8599;
+                    <Btn p href={p.live} target="_blank" rel="noopener noreferrer">
+                      Live Site &#8599;
                     </Btn>
                   )}
-                  <Btn p={!p.live} href={p.code} target="_blank" rel="noopener">
+                  <Btn p={!p.live} href={p.code} target="_blank" rel="noopener noreferrer">
                     Source code &#8599;
                   </Btn>
                 </div>
@@ -450,7 +449,7 @@ export function Contact() {
   return (
     <section id="contact" className="sec cover dk">
       <div className="wrap">
-        <SecHead n="10" t="Contact" />
+        <SecHead n="09" t="Contact" />
         <a className="say rv" href={`mailto:${PROFILE.email}`}>
           <span>LET'S TALK</span>
           <b>&#8599;</b>
@@ -746,116 +745,6 @@ export function TerminalSec() {
   );
 }
 
-export function GitHub() {
-  const [d, setD] = useState(null),
-    root = useRef(null);
-  useEffect(() => {
-    let off = false;
-    Promise.all([
-      fetch(`https://api.github.com/users/${GH_USER}`).then((r) =>
-        r.ok ? r.json() : null,
-      ),
-      fetch(
-        `https://api.github.com/users/${GH_USER}/repos?sort=updated&per_page=30`,
-      ).then((r) => (r.ok ? r.json() : [])),
-    ])
-      .then(([u, r]) => {
-        if (!off)
-          setD({
-            u,
-            repos: (Array.isArray(r) ? r : [])
-              .filter((x) => !x.fork)
-              .slice(0, 6),
-          });
-      })
-      .catch(() => {
-        if (!off) setD({ u: null, repos: [] });
-      });
-    return () => {
-      off = true;
-    };
-  }, []);
-  useLayoutEffect(() => {
-    if (!d || !d.repos.length) return;
-    const ctx = gsap.context(() => {
-      gsap.from(".repo", {
-        y: 60,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.9,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".repos", start: "top 88%" },
-      });
-    }, root);
-    return () => ctx.revert();
-  }, [d]);
-  const fmt = (x) =>
-    new Date(x).toLocaleDateString("en-IN", {
-      month: "short",
-      year: "numeric",
-    });
-  return (
-    <section id="github" className="sec cover dk">
-      <div className="wrap" ref={root}>
-        <SecHead n="08" t="Open source" />
-        <h2 className="h2">
-          LIVE FROM
-          <br />
-          <span className="acc">GITHUB.</span>
-        </h2>
-        <div className="ghh rv">
-          <div className="ghs">
-            {d?.u && (
-              <>
-                <div>
-                  <b>{d.u.public_repos}</b>
-                  <span className="mono">Public repos</span>
-                </div>
-              </>
-            )}
-          </div>
-          <Btn p href={PROFILE.github} target="_blank" rel="noopener">
-            Open GitHub &#8599;
-          </Btn>
-        </div>
-        <div className="repos">
-          {!d &&
-            [0, 1, 2].map((i) => (
-              <div className="repo sk" key={i}>
-                <i />
-                <i />
-                <i />
-              </div>
-            ))}
-          {d?.repos.map((r) => (
-            <a
-              className="repo"
-              key={r.id}
-              href={r.html_url}
-              target="_blank"
-              rel="noopener"
-            >
-              <h3>{r.name}</h3>
-              <p>{r.description || "No description yet."}</p>
-              <div className="rmeta mono">
-                <span>{r.language || "Code"}</span>
-                <span>&#9733; {r.stargazers_count}</span>
-                <span>{fmt(r.pushed_at)}</span>
-              </div>
-            </a>
-          ))}
-          {d && !d.repos.length && (
-            <p className="nogh">
-              Your public repositories appear here automatically as soon as you
-              publish them on GitHub.
-            </p>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function FAQSec() {
   const [o, setO] = useState(0),
     refs = useRef([]);
@@ -873,7 +762,7 @@ export function FAQSec() {
   return (
     <section id="faq" className="sec cover">
       <div className="wrap">
-        <SecHead n="09" t="Questions" />
+        <SecHead n="08" t="Questions" />
         <h2 className="h2">
           GOOD TO
           <br />
