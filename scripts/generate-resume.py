@@ -1,4 +1,3 @@
-
 """Generate an ATS-friendly resume in PDF and DOCX.
 Install: pip install reportlab python-docx
 Run: python scripts/generate-resume.py
@@ -35,22 +34,18 @@ NAME = "AMARDIP PREMNARAYAN CHAUDHARI"
 TITLE = "FULL-STACK DEVELOPER | ANDROID DEVELOPER | MCA STUDENT"
 
 CONTACT = [
-    "Chikhli, Gujarat, India",
-    "amardip1109@gmail.com",
-    "linkedin.com/in/amardip-chaudhari-688b5432b",
-    "github.com/Amardip0",
-    "amardipchaudhari.vercel.app",
+    ("Chikhli, Gujarat, India", None),
+    ("amardip1109@gmail.com", "mailto:amardip1109@gmail.com"),
+    ("https://amardip.me", "https://amardip.me"),
+    ("linkedin.com/in/amardip-chaudhari-688b5432b", "https://www.linkedin.com/in/amardip-chaudhari-688b5432b"),
+    ("github.com/Amardip0", "https://github.com/Amardip0"),
 ]
 
 SUMMARY = (
-    "MCA student and developer focused on full-stack web applications "
-    "and Android development. Experienced through academic and personal "
-    "projects using React, JavaScript, Node.js, Express, MongoDB, PHP, "
-    "MySQL, Kotlin and Java. Familiar with REST APIs, authentication, "
-    "role-based access, real-time updates and offline database operations. "
-    "Completed BCA with a 7.45 CGPA and a 120-hour internship involving "
-    "web design, Figma, website templates and UI/UX. Interested in "
-    "entry-level full-stack and Android development opportunities."
+    "MCA student and developer focused on full-stack web applications and native Android development. "
+    "Experienced in building production-ready systems using React, Node.js, Express, MongoDB, PHP, "
+    "MySQL, Kotlin and Java with REST APIs, JWT authentication, role-based access, Socket.IO real-time "
+    "features and offline SQLite storage. Completed BCA with a 7.45 CGPA and a 120-hour UI/UX internship."
 )
 
 
@@ -60,19 +55,10 @@ SUMMARY = (
 
 SKILLS = [
     ("Programming Languages", "JavaScript, PHP, Python, Kotlin, Java, SQL"),
-    (
-        "Frontend & UI/UX",
-        "HTML, CSS, React, Vite, jQuery, Bootstrap, Figma, UI/UX"
-    ),
-    (
-        "Backend Development",
-        "Node.js, Express.js, REST APIs, JWT, Socket.IO"
-    ),
+    ("Frontend & UI/UX", "HTML, CSS, React, Vite, jQuery, Bootstrap, Figma, UI/UX"),
+    ("Backend Development", "Node.js, Express.js, REST APIs, JWT, Socket.IO"),
     ("Databases", "MongoDB, MySQL, SQLite, Firebase"),
-    (
-        "Android Development",
-        "Kotlin, Java, Jetpack Compose, XML, Android Studio"
-    ),
+    ("Android Development", "Kotlin, Java, Jetpack Compose, XML Layouts, Android Studio"),
     ("Tools & Platforms", "Git, GitHub, VS Code, Vercel"),
 ]
 
@@ -86,12 +72,10 @@ EXPERIENCE = [
         "role": "Web Design / UI/UX Intern",
         "company": "Preyan Technosys",
         "location": "Chikhli, Gujarat",
-        "duration": "November 2025 – January 2026 | 120 Hours",
+        "duration": "Nov 2025 – Jan 2026 | 120 Hours",
         "details": [
-            "Worked on website design and UI/UX-related tasks.",
-            "Used Figma for interface design and visual layout work.",
-            "Worked with website templates and interface presentation.",
-            "Gained practical exposure to web design and UI/UX workflows.",
+            "Designed responsive web interfaces, wireframes and layout systems in Figma.",
+            "Built and refined website templates with a focus on typography, spacing and usability.",
         ],
     }
 ]
@@ -103,70 +87,66 @@ EXPERIENCE = [
 
 PROJECTS = [
     {
-        "name": "SchoolSphere ERP",
+        "name": "SchoolSphere ERP — Chetwode Crest Academy",
         "tech": "React, Vite, Node.js, Express, MongoDB, Socket.IO, JWT",
-        "link": "github.com/Amardip0/SchoolSphere",
+        "live": "https://school.amardip.me",
+        "code": "https://github.com/Amardip0/SchoolSphere",
+        "code_label": "github.com/Amardip0/SchoolSphere",
         "details": [
-            "Developed a school management application with role-based access "
-            "for Admin, Teacher, Student and Parent.",
-            "Created modules for attendance, marks, timetable, fees, notes "
-            "and announcements.",
-            "Implemented authentication and real-time communication features "
-            "using JWT and Socket.IO.",
+            "Built a unified digital campus ERP with role-based access for Admin, Teacher, Student and Parent.",
+            "Implemented attendance, results, notes, timetable, admissions, fees, library tracking and live campus chat.",
         ],
     },
     {
-        "name": "LifeFlow — Blood Donation Platform",
-        "tech": "MERN Stack, Socket.IO, JWT, Framer Motion",
-        "link": "github.com/Amardip0/blood-donation",
+        "name": "LifeFlow — Real-Time Blood Donation & Emergency Network",
+        "tech": "React, Node.js, Express, MongoDB, Mongoose, Socket.IO, JWT",
+        "live": "https://lifeflow.amardip.me/",
+        "code": "https://github.com/Amardip0/blood-donation",
+        "code_label": "github.com/Amardip0/blood-donation",
         "details": [
-            "Developed a blood donation platform with role-based access "
-            "and REST API workflows.",
-            "Implemented cookie-based JWT authentication and email OTP "
-            "password reset with expiry and attempt limits.",
-            "Added real-time updates and interface animations.",
+            "Developed a real-time donor matching platform spanning 1,450+ cities and 360+ hospital blood banks.",
+            "Added interactive live map, emergency blood request tracking, cookie JWT auth and email OTP reset.",
         ],
     },
     {
-        "name": "News Portal",
-        "tech": "PHP, MySQL, JavaScript, AJAX",
-        "link": "github.com/Amardip0/news-portal",
+        "name": "NewsHub India (News Portal)",
+        "tech": "PHP, MySQL, JavaScript, AJAX, HTML, CSS",
+        "live": "https://news.amardip.me",
+        "code": "https://github.com/Amardip0/news-portal",
+        "code_label": "github.com/Amardip0/news-portal",
         "details": [
-            "Built a dynamic news portal with an administrative panel "
-            "and multiple user roles.",
-            "Integrated AJAX interactions, a rich-text editor and "
-            "email-related workflows.",
+            "Built a dynamic news portal with Admin, Author and Reader roles, rich-text editor and email workflows.",
+            "Added live instant search, category filtering across 6+ beats and a 24-hour guest reading pass quota.",
         ],
     },
     {
         "name": "Student Information App",
-        "tech": "Kotlin, SQLite, XML, Android Studio",
-        "link": "github.com/Amardip0/StudentInformation",
+        "tech": "Kotlin, SQLite, XML Layouts, Android Studio",
+        "live": "",
+        "code": "https://github.com/Amardip0/StudentInformation",
+        "code_label": "github.com/Amardip0/StudentInformation",
         "details": [
-            "Developed an offline Android application for managing "
-            "student records using SQLite.",
-            "Implemented add, view, update and delete operations with "
-            "input validation and enrolment-number handling.",
+            "Built an offline Android app for student CRUD operations using SQLiteOpenHelper with enrolment validation.",
         ],
     },
     {
         "name": "YummCart — Food Ordering App",
-        "tech": "Java, SQLite, Android Studio",
-        "link": "github.com/Amardip0/YummCart",
+        "tech": "Java, SQLite, Android Studio, ContentProvider",
+        "live": "",
+        "code": "https://github.com/Amardip0/YummCart",
+        "code_label": "github.com/Amardip0/YummCart",
         "details": [
-            "Created an Android food-ordering application with menu "
-            "categories, cart and order confirmation.",
-            "Used SQLite for local data storage and implemented "
-            "BroadcastReceiver and ContentProvider components.",
+            "Created a native Android food-ordering app with cart, order history, BroadcastReceiver and ContentProvider.",
         ],
     },
     {
         "name": "Music Player",
-        "tech": "Kotlin, Android Studio",
-        "link": "github.com/Amardip0",
+        "tech": "Kotlin, Android, Android Studio",
+        "live": "",
+        "code": "https://github.com/Amardip0",
+        "code_label": "github.com/Amardip0",
         "details": [
-            "Developed a minimal Android music player concept with "
-            "a monochrome interface and now-playing view.",
+            "Designed a minimal monochrome Android music player interface with playback controls and now-playing view.",
         ],
     },
 ]
@@ -184,10 +164,7 @@ EDUCATION = [
     },
     {
         "degree": "Bachelor of Computer Applications (BCA)",
-        "institute": (
-            "College of Applied Sciences and Professional Studies "
-            "(CASPS), affiliated with VNSGU"
-        ),
+        "institute": "College of Applied Sciences and Professional Studies (CASPS), affiliated with VNSGU",
         "duration": "2023–2026 | CGPA: 7.45",
     },
 ]
@@ -198,20 +175,8 @@ EDUCATION = [
 # ==================================================
 
 LANGUAGES = "Hindi, Gujarati, English"
-
-INTERESTS = (
-    "Full-stack development, Android development, UI/UX design, "
-    "open-source projects"
-)
-
-HOBBIES = (
-    "Coding and building projects, learning new technologies, reading, "
-    "cricket and sports, travelling"
-)
-
-STRENGTHS = (
-    "Problem-solving, quick learning, attention to detail"
-)
+INTERESTS = "Full-stack web architecture, native Android development, UI/UX design, open-source software"
+STRENGTHS = "Problem-solving, fast learning, clean UI execution, attention to detail"
 
 
 # ==================================================
@@ -219,44 +184,44 @@ STRENGTHS = (
 # ==================================================
 
 def build_pdf():
-    navy = colors.HexColor("#14213D")
-    blue = colors.HexColor("#1D4ED8")
-    grey = colors.HexColor("#4B5563")
-    light = colors.HexColor("#CBD5E1")
+    charcoal = colors.HexColor("#111827")
+    cobalt = colors.HexColor("#2563EB")
+    slate = colors.HexColor("#52525B")
+    rule = colors.HexColor("#CBD5E1")
 
     name_style = ParagraphStyle(
         "ResumeName",
         fontName="Helvetica-Bold",
-        fontSize=18,
+        fontSize=17.5,
         leading=20,
-        textColor=navy,
-        spaceAfter=3,
+        textColor=charcoal,
+        spaceAfter=2,
     )
 
     title_style = ParagraphStyle(
         "ResumeTitle",
         fontName="Helvetica-Bold",
-        fontSize=10,
-        leading=13,
-        textColor=blue,
-        spaceAfter=5,
+        fontSize=9.5,
+        leading=12,
+        textColor=cobalt,
+        spaceAfter=4,
     )
 
     contact_style = ParagraphStyle(
         "Contact",
         fontName="Helvetica",
-        fontSize=8.6,
+        fontSize=8.4,
         leading=11,
-        textColor=grey,
+        textColor=slate,
     )
 
     heading_style = ParagraphStyle(
         "SectionHeading",
         fontName="Helvetica-Bold",
-        fontSize=10.5,
-        leading=13,
-        textColor=navy,
-        spaceBefore=4,
+        fontSize=10,
+        leading=12.5,
+        textColor=charcoal,
+        spaceBefore=5,
         spaceAfter=1.5,
         keepWithNext=True,
     )
@@ -264,60 +229,65 @@ def build_pdf():
     body_style = ParagraphStyle(
         "Body",
         fontName="Helvetica",
-        fontSize=9,
-        leading=10.5,
+        fontSize=8.9,
+        leading=11,
+        textColor=charcoal,
         spaceAfter=2,
     )
 
     meta_style = ParagraphStyle(
         "Metadata",
-        fontName="Helvetica-Oblique",
+        fontName="Helvetica",
         fontSize=8.2,
-        leading=9.6,
-        textColor=grey,
+        leading=10.2,
+        textColor=slate,
+        spaceAfter=1,
     )
 
     bullet_style = ParagraphStyle(
         "Bullet",
         fontName="Helvetica",
-        fontSize=8.9,
-        leading=10.2,
+        fontSize=8.7,
+        leading=10.6,
+        textColor=charcoal,
         leftIndent=10,
         firstLineIndent=-6,
         spaceAfter=1,
     )
 
+    contact_markup = " &nbsp;|&nbsp; ".join(
+        f'<a href="{escape(url)}" color="#2563EB">{escape(label)}</a>'
+        if url
+        else escape(label)
+        for label, url in CONTACT
+    )
+
     story = [
         Paragraph(escape(NAME), name_style),
         Paragraph(escape(TITLE), title_style),
-        Paragraph(escape(" | ".join(CONTACT)), contact_style),
+        Paragraph(contact_markup, contact_style),
         HRFlowable(
             width="100%",
-            thickness=1.2,
-            color=navy,
-            spaceBefore=3,
+            thickness=1.1,
+            color=charcoal,
+            spaceBefore=4,
             spaceAfter=2,
         ),
     ]
 
     def section(title):
-        story.append(
-            Paragraph(escape(title.upper()), heading_style)
-        )
+        story.append(Paragraph(escape(title.upper()), heading_style))
         story.append(
             HRFlowable(
                 width="100%",
-                thickness=0.5,
-                color=light,
+                thickness=0.6,
+                color=rule,
                 spaceAfter=3,
             )
         )
 
     def bullet(text):
-        return Paragraph(
-            "&#8226;&nbsp; " + escape(text),
-            bullet_style,
-        )
+        return Paragraph("&#8226;&nbsp; " + escape(text), bullet_style)
 
     # Summary
     section("Professional Summary")
@@ -333,16 +303,14 @@ def build_pdf():
             )
         )
 
-    # Internship
+    # Experience
     section("Experience")
     for item in EXPERIENCE:
         heading = (
             f"<b>{escape(item['role'])}</b> | "
-            f"{escape(item['company'])}, "
-            f"{escape(item['location'])} | "
+            f"{escape(item['company'])}, {escape(item['location'])} | "
             f"{escape(item['duration'])}"
         )
-
         block = [Paragraph(heading, body_style)]
         block.extend(bullet(x) for x in item["details"])
         story.append(KeepTogether(block))
@@ -350,22 +318,25 @@ def build_pdf():
     # Projects
     section("Selected Projects")
     for project in PROJECTS:
-        block = [
-            Paragraph(
-                f"<b>{escape(project['name'])}</b>",
-                body_style,
-            ),
-            Paragraph(
-                f"<font color='#1D4ED8'>"
-                f"{escape(project['tech'])}</font> | "
-                f"{escape(project['link'])}",
-                meta_style,
-            ),
-        ]
-
-        block.extend(
-            bullet(x) for x in project["details"]
+        links = []
+        if project["live"]:
+            links.append(
+                f'Live: <a href="{escape(project["live"])}" color="#2563EB">'
+                f'{escape(project["live"])}</a>'
+            )
+        links.append(
+            f'Code: <a href="{escape(project["code"])}" color="#2563EB">'
+            f'{escape(project["code_label"])}</a>'
         )
+        meta_line = (
+            f'<font color="#111827"><i>{escape(project["tech"])}</i></font>'
+            f' &nbsp;|&nbsp; ' + " &nbsp;|&nbsp; ".join(links)
+        )
+        block = [
+            Paragraph(f"<b>{escape(project['name'])}</b>", body_style),
+            Paragraph(meta_line, meta_style),
+        ]
+        block.extend(bullet(x) for x in project["details"])
         block.append(Spacer(1, 2))
         story.append(KeepTogether(block))
 
@@ -374,24 +345,18 @@ def build_pdf():
     for item in EDUCATION:
         block = [
             Paragraph(
-                f"<b>{escape(item['degree'])}</b> | "
-                f"{escape(item['duration'])}",
+                f"<b>{escape(item['degree'])}</b> | {escape(item['duration'])}",
                 body_style,
             ),
-            Paragraph(
-                escape(item["institute"]),
-                meta_style,
-            ),
+            Paragraph(escape(item["institute"]), meta_style),
         ]
         story.append(KeepTogether(block))
 
     # Additional details
     section("Additional Information")
-
     for label, value in [
         ("Languages", LANGUAGES),
-        ("Professional Interests", INTERESTS),
-        ("Hobbies", HOBBIES),
+        ("Interests", INTERESTS),
         ("Strengths", STRENGTHS),
     ]:
         story.append(
@@ -423,14 +388,19 @@ def build_docx():
     doc = Document()
     sec = doc.sections[0]
 
-    sec.top_margin = Inches(0.45)
-    sec.bottom_margin = Inches(0.45)
-    sec.left_margin = Inches(0.62)
-    sec.right_margin = Inches(0.62)
+    sec.top_margin = Inches(0.42)
+    sec.bottom_margin = Inches(0.42)
+    sec.left_margin = Inches(0.6)
+    sec.right_margin = Inches(0.6)
+
+    charcoal = (17, 24, 39)
+    cobalt = (37, 99, 235)
+    slate = (82, 82, 91)
 
     normal = doc.styles["Normal"]
     normal.font.name = "Arial"
-    normal.font.size = Pt(9.5)
+    normal.font.size = Pt(9.2)
+    normal.font.color.rgb = RGBColor(*charcoal)
     normal.paragraph_format.space_after = Pt(1)
 
     def add_para(
@@ -448,13 +418,10 @@ def build_docx():
 
         run = p.add_run(text)
         run.bold = bold
-
         if size:
             run.font.size = Pt(size)
-
         if color:
             run.font.color.rgb = RGBColor(*color)
-
         return p
 
     def heading(text):
@@ -462,7 +429,7 @@ def build_docx():
             text.upper(),
             bold=True,
             size=9.5,
-            color=(20, 33, 61),
+            color=charcoal,
             before=5,
             keep=True,
         )
@@ -472,14 +439,14 @@ def build_docx():
         p.paragraph_format.space_after = Pt(0)
         p.paragraph_format.left_indent = Inches(0.16)
         p.paragraph_format.first_line_indent = Inches(-0.11)
-
         run = p.add_run(text)
-        run.font.size = Pt(9)
+        run.font.size = Pt(8.8)
+        run.font.color.rgb = RGBColor(*charcoal)
 
     # Header
-    add_para(NAME, True, 17, (20, 33, 61))
-    add_para(TITLE, True, 9, (29, 78, 216))
-    add_para(" | ".join(CONTACT), size=7.5, color=(75, 85, 99))
+    add_para(NAME, True, 16.5, charcoal)
+    add_para(TITLE, True, 9, cobalt)
+    add_para(" | ".join(label for label, _ in CONTACT), size=8, color=slate)
 
     # Summary
     heading("Professional Summary")
@@ -498,13 +465,10 @@ def build_docx():
     for item in EXPERIENCE:
         p = doc.add_paragraph()
         p.paragraph_format.keep_with_next = True
-
         p.add_run(item["role"]).bold = True
         p.add_run(
-            f" | {item['company']}, {item['location']} "
-            f"| {item['duration']}"
+            f" | {item['company']}, {item['location']} | {item['duration']}"
         )
-
         for detail in item["details"]:
             bullet(detail)
 
@@ -513,11 +477,14 @@ def build_docx():
     for project in PROJECTS:
         p = doc.add_paragraph()
         p.paragraph_format.keep_with_next = True
-
         p.add_run(project["name"]).bold = True
-        p.add_run(
-            f" | {project['tech']} | {project['link']}"
-        )
+        links = []
+        if project["live"]:
+            links.append(f"Live: {project['live']}")
+        links.append(f"Code: {project['code_label']}")
+        r_meta = p.add_run(f" | {project['tech']} | {' | '.join(links)}")
+        r_meta.font.size = Pt(8.5)
+        r_meta.font.color.rgb = RGBColor(*slate)
 
         for detail in project["details"]:
             bullet(detail)
@@ -527,19 +494,16 @@ def build_docx():
     for item in EDUCATION:
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(1)
-
         p.add_run(item["degree"]).bold = True
-        p.add_run(
-            f" | {item['duration']}\n{item['institute']}"
-        )
+        p.add_run(f" | {item['duration']}\n")
+        r_inst = p.add_run(item["institute"])
+        r_inst.font.color.rgb = RGBColor(*slate)
 
     # Additional details
     heading("Additional Information")
-
     for label, value in [
         ("Languages", LANGUAGES),
-        ("Professional Interests", INTERESTS),
-        ("Hobbies", HOBBIES),
+        ("Interests", INTERESTS),
         ("Strengths", STRENGTHS),
     ]:
         p = doc.add_paragraph()
